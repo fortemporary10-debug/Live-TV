@@ -1,5 +1,5 @@
 const bcrypt = require('bcryptjs');
-const { prisma } = require('./db');
+const { prisma } = require('./db.cjs');
 
 const SAMPLE_CATEGORIES = [
   { name: 'Hand tools', icon: '🔨' },
@@ -23,38 +23,43 @@ const SAMPLE_TOOLS = [
   {name:'Safety goggles',emoji:'🥽',cat:'Safety',total:31,available:31}
 ];
 
+async function countOf(collection) {
+  const result = await collection.aggregate((a) => ({ n: a.count() }));
+  return result.n;
+}
+
 async function seed() {
-  const catCount = await prisma.category.count();
+  const catCount = await countOf(prisma.orm.public.Category);
   if (catCount === 0) {
     for (const c of SAMPLE_CATEGORIES) {
-      await prisma.category.create({ data: { name: c.name, icon: c.icon } });
+      await prisma.orm.public.Category.create({ name: c.name, icon: c.icon });
     }
     console.log('Seeded sample categories.');
   }
 
-  const toolCount = await prisma.tool.count();
+  const toolCount = await countOf(prisma.orm.public.Tool);
   if (toolCount === 0) {
-    const cats = await prisma.category.findMany();
+    const cats = await prisma.orm.public.Category.all();
     const catMap = {};
     for (const c of cats) catMap[c.name] = c.id;
     for (const t of SAMPLE_TOOLS) {
       const cid = catMap[t.cat];
       if (!cid) throw new Error('Unknown category ' + t.cat);
-      await prisma.tool.create({ data: { name: t.name, categoryId: cid, emoji: t.emoji, total: t.total, available: t.available } });
+      await prisma.orm.public.Tool.create({ name: t.name, categoryId: cid, emoji: t.emoji, total: t.total, available: t.available });
     }
     console.log('Seeded sample tools.');
   }
 
-  const userCount = await prisma.user.count();
+  const userCount = await countOf(prisma.orm.public.User);
   if (userCount === 0) {
     const username = process.env.ADMIN_USERNAME || 'saeadmin';
     const password = process.env.ADMIN_PASSWORD || 'RITtools2026';
     const hash = bcrypt.hashSync(password, 10);
-    await prisma.user.create({ data: { username, passwordHash: hash, displayName: 'SAE Tools In-charge', role: 'owner' } });
+    await prisma.orm.public.User.create({ username, passwordHash: hash, displayName: 'SAE Tools In-charge', role: 'owner' });
     console.log(`Seeded admin user: ${username}`);
   }
 
-  const settingsCount = await prisma.setting.count();
+  const settingsCount = await countOf(prisma.orm.public.Setting);
   if (settingsCount === 0) {
     const defaults = [
       ['admin_display_name', 'SAE Tools In-charge'],
@@ -65,15 +70,15 @@ async function seed() {
       ['org_notification_email', '']
     ];
     for (const [k, v] of defaults) {
-      await prisma.setting.create({ data: { key: k, value: v } });
+      await prisma.orm.public.Setting.create({ key: k, value: v });
     }
   }
 
-  const recipientCount = await prisma.emailRecipient.count();
+  const recipientCount = await countOf(prisma.orm.public.EmailRecipient);
   if (recipientCount === 0) {
-    const emailRow = await prisma.setting.findUnique({ where: { key: 'email_address' } });
+    const emailRow = await prisma.orm.public.Setting.first({ key: 'email_address' });
     if (emailRow && emailRow.value) {
-      await prisma.emailRecipient.create({ data: { email: String(emailRow.value).trim().toLowerCase(), recipientType: 'primary', active: 1 } });
+      await prisma.orm.public.EmailRecipient.create({ email: String(emailRow.value).trim().toLowerCase(), recipientType: 'primary', active: 1 });
     }
   }
 }

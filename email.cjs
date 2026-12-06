@@ -1,35 +1,12 @@
 const https = require('https');
-const fs = require('fs');
-const path = require('path');
+const deps = require('./deps.cjs');
 
-// Brevo API configuration from environment
-// Use env() wrapper to prevent esbuild from constant-folding process.env at build time
-function env(key) {
-  // First try process.env
-  if (process.env[key]) return process.env[key];
-  // Fallback: read .env file directly at runtime (for Prisma Compute where .env may not exist)
-  try {
-    const envPath = path.join(__dirname, '.env');
-    if (fs.existsSync(envPath)) {
-      for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
-        const trimmed = line.trim();
-        if (!trimmed || trimmed.startsWith('#')) continue;
-        const idx = trimmed.indexOf('=');
-        if (idx === -1) continue;
-        const k = trimmed.slice(0, idx).trim();
-        const v = trimmed.slice(idx + 1).trim();
-        if (k === key) return v;
-      }
-    }
-  } catch (e) { /* ignore */ }
-  return '';
-}
-
+// The Brevo API key is a platform variable injected at boot (src/server.mts).
 function getBrevoConfig() {
   return {
-    apiKey: env('BREVO_API_KEY'),
-    senderEmail: env('BREVO_SENDER_EMAIL') || 'saerit.toolsincharge@gmail.com',
-    senderName: env('BREVO_SENDER_NAME') || 'SAE RIT Tool Management'
+    apiKey: deps.brevoApiKey || '',
+    senderEmail: process.env.BREVO_SENDER_EMAIL || 'saerit.toolsincharge@gmail.com',
+    senderName: process.env.BREVO_SENDER_NAME || 'SAE RIT Tool Management'
   };
 }
 
@@ -104,19 +81,19 @@ async function sendMail(to, subject, text, html) {
 }
 
 async function getToolsInChargeEmail() {
-  const { prisma } = require('./db');
+  const { prisma } = require('./db.cjs');
   const row = await prisma.setting.findUnique({ where: { key: 'email_address' } });
   return row ? String(row.value || '').trim() : '';
 }
 
 async function getBorrowEmailFormat() {
-  const { prisma } = require('./db');
+  const { prisma } = require('./db.cjs');
   const row = await prisma.setting.findUnique({ where: { key: 'borrow_email_format' } });
   return row ? String(row.value || 'professional') : 'professional';
 }
 
 async function getOrgNotificationEmail() {
-  const { prisma } = require('./db');
+  const { prisma } = require('./db.cjs');
   const row = await prisma.setting.findUnique({ where: { key: 'org_notification_email' } });
   return row ? String(row.value || '').trim() : '';
 }

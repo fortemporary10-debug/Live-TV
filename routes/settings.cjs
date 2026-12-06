@@ -1,11 +1,11 @@
 const express = require('express');
-const { prisma } = require('../db');
-const { authMiddleware, adminOnly, ownerOnly } = require('../auth');
+const { prisma } = require('../db.cjs');
+const { authMiddleware, adminOnly, ownerOnly } = require('../auth.cjs');
 
 const router = express.Router();
 
 router.get('/', async (req, res) => {
-  const rows = await prisma.setting.findMany();
+  const rows = await prisma.orm.public.Setting.all();
   const obj = {};
   for (const r of rows) obj[r.key] = r.value;
   // Include username from users table if authenticated
@@ -14,10 +14,10 @@ router.get('/', async (req, res) => {
     const tokenMatch = cookieHeader.match(/sae_admin_token=([^;]+)/);
     if (tokenMatch) {
       const jwt = require('jsonwebtoken');
-      const { JWT_SECRET } = require('../auth');
+      const { JWT_SECRET } = require('../auth.cjs');
       const decoded = jwt.verify(tokenMatch[1], JWT_SECRET);
       if (decoded && decoded.id) {
-        const user = await prisma.user.findUnique({ where: { id: decoded.id } });
+        const user = await prisma.orm.public.User.first({ id: decoded.id });
         if (user) obj.username = user.username;
       }
     }
@@ -30,44 +30,42 @@ router.put('/', authMiddleware, ownerOnly, async (req, res) => {
   for (const [k, v] of Object.entries(body)) {
     // Handle username update (updates users table, not settings)
     if (k === 'username') {
-      await prisma.user.update({
-        where: { id: req.user.id },
-        data: { username: String(v).trim() }
-      });
+      await prisma.orm.public.User.where({ id: req.user.id }).update({ username: String(v).trim() });
       continue;
     }
-    await prisma.setting.upsert({
-      where: { key: String(k) },
-      update: { value: v == null ? null : String(v) },
-      create: { key: String(k), value: v == null ? null : String(v) }
-    });
+    const existing = await prisma.orm.public.Setting.first({ key: String(k) });
+    if (existing) {
+      await prisma.orm.public.Setting.where({ key: String(k) }).update({ value: v == null ? null : String(v) });
+    } else {
+      await prisma.orm.public.Setting.create({ key: String(k), value: v == null ? null : String(v) });
+    }
   }
-  const { logActivity } = require('./categories');
+  const { logActivity } = require('./categories.cjs');
   logActivity(req.user.id, 'update', 'settings', 'Updated admin settings');
-  const rows = await prisma.setting.findMany();
+  const rows = await prisma.orm.public.Setting.all();
   const obj = {};
   for (const r of rows) obj[r.key] = r.value;
   // Include username in response
-  const user = await prisma.user.findUnique({ where: { id: req.user.id } });
+  const user = await prisma.orm.public.User.first({ id: req.user.id });
   if (user) obj.username = user.username;
   res.json(obj);
 });
 
 router.post('/reset', authMiddleware, ownerOnly, async (req, res) => {
-  await prisma.$transaction([
+  await prisma.transaction(async (tx) => {
     // Delete ALL borrowing records (no history kept)
-    prisma.borrowing.deleteMany({}),
+    await tx.orm.public.Borrowing.where((m) => m.id.isNotNull()).deleteAll();
     // Delete ALL borrowing items
-    prisma.borrowingItem.deleteMany({}),
+    await tx.orm.public.BorrowingItem.where((m) => m.id.isNotNull()).deleteAll();
     // Reset all tools to full available stock
-    prisma.$executeRawUnsafe(`UPDATE "tools" SET "available" = "total"`),
+    await tx.execute(tx.raw.sql`UPDATE "tools" SET "available" = "total"`.affectedCount().build());
     // Clear return events
-    prisma.returnEvent.deleteMany({}),
+    await tx.orm.public.ReturnEvent.where((m) => m.id.isNotNull()).deleteAll();
     // Clear activity log
-    prisma.activityLog.deleteMany({})
-  ], { timeout: 60000 });
+    await tx.orm.public.ActivityLog.where((m) => m.id.isNotNull()).deleteAll();
+  });
 
-  const { logActivity } = require('./categories');
+  const { logActivity } = require('./categories.cjs');
   logActivity(req.user.id, 'reset', 'system', 'Reset all borrowing records and inventory to full stock');
 
   res.json({ ok: true, message: 'All borrowing records and history have been cleared. All tools restored to full stock.' });

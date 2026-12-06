@@ -1,8 +1,8 @@
-const { PrismaClient } = require('@prisma/client');
-const { PrismaPg } = require('@prisma/adapter-pg');
+const deps = require('./deps.cjs');
 
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
-const prisma = new PrismaClient({ adapter, transactionOptions: { maxWait: 30000, timeout: 60000 } });
+// The Prisma 8 client is built by the Composer service declaration
+// (src/service.mts) and injected at boot (src/server.mts).
+const prisma = () => deps.prisma;
 
 const MIGRATION_SQL = `CREATE TABLE IF NOT EXISTS "users" ("id" SERIAL NOT NULL, "username" TEXT NOT NULL, "password_hash" TEXT NOT NULL, "display_name" TEXT, "role" TEXT NOT NULL DEFAULT 'admin', "active" INTEGER NOT NULL DEFAULT 1, "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "users_pkey" PRIMARY KEY ("id"));
 CREATE TABLE IF NOT EXISTS "categories" ("id" SERIAL NOT NULL, "name" TEXT NOT NULL, "icon" TEXT NOT NULL DEFAULT '📦', "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, "updated_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "categories_pkey" PRIMARY KEY ("id"));
@@ -25,14 +25,15 @@ CREATE UNIQUE INDEX IF NOT EXISTS "return_proofs_borrowing_id_tool_id_key" ON "r
 CREATE UNIQUE INDEX IF NOT EXISTS "email_recipients_email_key" ON "email_recipients"("email");`;
 
 async function init() {
+  const client = prisma();
   try {
-    await prisma.$queryRawUnsafe('SELECT 1 FROM categories LIMIT 1');
+    await client.query(client.raw.sql`SELECT 1 AS ok FROM "categories" LIMIT 1`.returnsRow({ ok: 'pg/int4@1' }).build());
   } catch (e) {
     console.log('Tables not found, running migration...');
     const statements = MIGRATION_SQL.split(';').map(s => s.trim()).filter(s => s.length > 0);
     for (const stmt of statements) {
       try {
-        await prisma.$executeRawUnsafe(stmt);
+        await client.execute(client.raw.sql([stmt]).affectedCount().build());
       } catch (err) {
         if (!err.message.includes('already exists') && !err.message.includes('duplicate')) {
           console.error('Migration statement failed:', err.message.substring(0, 100));
@@ -45,7 +46,14 @@ async function init() {
 }
 
 async function disconnect() {
-  await prisma.$disconnect();
+  const client = prisma();
+  if (!client) return;
+  if (typeof client.$disconnect === 'function') await client.$disconnect();
+  else if (typeof client.close === 'function') await client.close();
 }
 
-module.exports = { prisma, init, disconnect };
+module.exports = {
+  get prisma() { return prisma(); },
+  init,
+  disconnect,
+};
