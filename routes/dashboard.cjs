@@ -1,31 +1,38 @@
 const express = require('express');
-const { prisma } = require('../db');
-const { authMiddleware, adminOnly } = require('../auth');
+const { prisma } = require('../db.cjs');
+const { authMiddleware, adminOnly } = require('../auth.cjs');
 
 const router = express.Router();
 
+async function countOf(collection) {
+  const result = await collection.aggregate((a) => ({ n: a.count() }));
+  return result.n;
+}
+
 router.get('/', authMiddleware, adminOnly, async (req, res) => {
-  const totalTools = await prisma.tool.count();
-  const tools = await prisma.tool.findMany();
+  const totalTools = await countOf(prisma.orm.public.Tool);
+  const tools = await prisma.orm.public.Tool.all();
   const totalUnits = tools.reduce((a, t) => a + t.total, 0);
   const availableUnits = tools.reduce((a, t) => a + t.available, 0);
   const borrowedUnits = totalUnits - availableUnits;
-  const activeBorrowings = await prisma.borrowing.count({ where: { status: { not: 'returned' } } });
-  const returnedBorrowings = await prisma.borrowing.count({ where: { status: 'returned' } });
-  const totalBorrowings = await prisma.borrowing.count();
-  const categories = await prisma.category.count();
-  const pendingReturns = await prisma.borrowingItem.aggregate({
-    where: { borrowing: { status: { not: 'returned' } } },
-    _sum: { quantity: true, returnedQty: true }
-  });
-  const pendingQty = (pendingReturns._sum.quantity || 0) - (pendingReturns._sum.returnedQty || 0);
+  const activeBorrowings = await countOf(prisma.orm.public.Borrowing.where((b) => b.status.neq('returned')));
+  const returnedBorrowings = await countOf(prisma.orm.public.Borrowing.where({ status: 'returned' }));
+  const totalBorrowings = await countOf(prisma.orm.public.Borrowing);
+  const categories = await countOf(prisma.orm.public.Category);
+  const pendingReturns = await prisma.orm.public.BorrowingItem
+    .where((bi) => bi.borrowing.some((x) => x.status.neq('returned')))
+    .aggregate((a) => ({ quantity: a.sum('quantity'), returnedQty: a.sum('returnedQty') }));
+  const pendingQty = (pendingReturns.quantity || 0) - (pendingReturns.returnedQty || 0);
 
-  const recent = await prisma.borrowing.findMany({ orderBy: [{ borrowedAt: 'desc' }, { id: 'desc' }], take: 8 });
+  const recent = await prisma.orm.public.Borrowing
+    .orderBy([(b) => b.borrowedAt.desc(), (b) => b.id.desc()])
+    .limit(8)
+    .all();
   const recentActivity = await Promise.all(recent.map(async (b) => {
-    const items = await prisma.borrowingItem.findMany({
-      where: { borrowingId: b.id },
-      include: { tool: { include: { category: true } } }
-    });
+    const items = await prisma.orm.public.BorrowingItem
+      .where({ borrowingId: b.id })
+      .include('tool', (t) => t.include('category'))
+      .all();
     return {
       id: b.id, borrower_name: b.borrowerName, team: b.team, contact: b.contact, purpose: b.purpose,
       status: b.status, borrowed_at: b.borrowedAt, returned_at: b.returnedAt,
@@ -37,18 +44,18 @@ router.get('/', authMiddleware, adminOnly, async (req, res) => {
 });
 
 router.get('/reports', authMiddleware, adminOnly, async (req, res) => {
-  const borrowings = await prisma.borrowing.findMany();
+  const borrowings = await prisma.orm.public.Borrowing.all();
   const byTeamMap = {};
   for (const b of borrowings) byTeamMap[b.team] = (byTeamMap[b.team] || 0) + 1;
   const byTeam = Object.entries(byTeamMap).map(([team, count]) => ({ team, count })).sort((a, b) => b.count - a.count);
 
-  const categories = await prisma.category.findMany({ include: { tools: { include: { borrowingItems: true } } } });
+  const categories = await prisma.orm.public.Category.include('tools', (t) => t.include('borrowingItems')).all();
   const byCategory = categories.map(c => ({
     category: c.name, icon: c.icon,
     qty: c.tools.reduce((a, t) => a + t.borrowingItems.reduce((b, bi) => b + bi.quantity, 0), 0)
   })).sort((a, b) => b.qty - a.qty);
 
-  const tools = await prisma.tool.findMany({ include: { category: true, borrowingItems: true } });
+  const tools = await prisma.orm.public.Tool.include('category').include('borrowingItems').all();
   const topTools = tools.map(t => ({
     name: t.name, emoji: t.emoji, category: t.category.name,
     qty: t.borrowingItems.reduce((a, bi) => a + bi.quantity, 0)

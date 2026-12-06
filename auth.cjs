@@ -1,7 +1,9 @@
 const jwt = require('jsonwebtoken');
 const cookieParser = require('cookie-parser');
+const deps = require('./deps.cjs');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
+// JWT_SECRET is a platform variable injected at boot (src/server.mts).
+const JWT_SECRET = deps.jwtSecret;
 const COOKIE_NAME = 'sae_admin_token';
 
 function signToken(user) {

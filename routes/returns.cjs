@@ -2,8 +2,8 @@ const express = require('express');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
-const { prisma } = require('../db');
-const { authMiddleware, adminOnly } = require('../auth');
+const { prisma } = require('../db.cjs');
+const { authMiddleware, adminOnly } = require('../auth.cjs');
 
 const router = express.Router();
 
@@ -48,20 +48,18 @@ router.get('/lookup', async (req, res) => {
 
   let borrowing;
   if (borrowerId) {
-    borrowing = await prisma.borrowing.findUnique({
-      where: { id: borrowerId },
-      include: { items: { include: { tool: true } } }
-    });
+    borrowing = await prisma.orm.public.Borrowing
+      .where({ id: borrowerId })
+      .include('items', (items) => items.include('tool'))
+      .first();
   } else {
-    borrowing = await prisma.borrowing.findFirst({
-      where: {
-        borrowerName: { equals: name, mode: 'insensitive' },
-        team: { equals: team, mode: 'insensitive' },
-        status: { not: 'returned' }
-      },
-      include: { items: { include: { tool: true } } },
-      orderBy: { borrowedAt: 'desc' }
-    });
+    borrowing = await prisma.orm.public.Borrowing
+      .where((b) => b.borrowerName.ilike(name))
+      .where((b) => b.team.ilike(team))
+      .where((b) => b.status.neq('returned'))
+      .include('items', (items) => items.include('tool'))
+      .orderBy((b) => b.borrowedAt.desc())
+      .first();
   }
 
   if (!borrowing) {
@@ -106,16 +104,14 @@ router.post('/', upload.array('photos', 10), async (req, res) => {
     // Find the borrowing
     let borrowing;
     if (borrowerId) {
-      borrowing = await prisma.borrowing.findUnique({ where: { id: borrowerId } });
+      borrowing = await prisma.orm.public.Borrowing.first({ id: borrowerId });
     } else {
-      borrowing = await prisma.borrowing.findFirst({
-        where: {
-          borrowerName: { equals: borrowerName, mode: 'insensitive' },
-          team: { equals: team, mode: 'insensitive' },
-          status: { not: 'returned' }
-        },
-        orderBy: { borrowedAt: 'desc' }
-      });
+      borrowing = await prisma.orm.public.Borrowing
+        .where((b) => b.borrowerName.ilike(borrowerName))
+        .where((b) => b.team.ilike(team))
+        .where((b) => b.status.neq('returned'))
+        .orderBy((b) => b.borrowedAt.desc())
+        .first();
     }
 
     if (!borrowing) {
@@ -123,15 +119,15 @@ router.post('/', upload.array('photos', 10), async (req, res) => {
     }
 
     // Verify tools belong to this borrowing
-    const items = await prisma.borrowingItem.findMany({
-      where: { borrowingId: borrowing.id },
-      include: { tool: true }
-    });
+    const items = await prisma.orm.public.BorrowingItem
+      .where({ borrowingId: borrowing.id })
+      .include('tool')
+      .all();
 
     const itemMap = new Map(items.map(i => [i.toolId, i]));
     const results = [];
 
-    await prisma.$transaction(async (tx) => {
+    await prisma.transaction(async (tx) => {
       for (const t of toolIds) {
         const toolId = Number(t.tool_id);
         const quantity = Number(t.quantity);
@@ -142,19 +138,12 @@ router.post('/', upload.array('photos', 10), async (req, res) => {
         if (quantity <= 0) continue;
 
         // Update returned quantity
-        await tx.borrowingItem.update({
-          where: { id: bi.id },
-          data: { returnedQty: bi.returnedQty + quantity }
-        });
+        await tx.orm.public.BorrowingItem.where({ id: bi.id }).update({ returnedQty: bi.returnedQty + quantity });
         // Restore stock
-        await tx.tool.update({
-          where: { id: toolId },
-          data: { available: { increment: quantity } }
-        });
+        const toolRow = await tx.orm.public.Tool.first({ id: toolId });
+        await tx.orm.public.Tool.where({ id: toolId }).update({ available: toolRow.available + quantity });
         // Record return event
-        await tx.returnEvent.create({
-          data: { borrowingId: borrowing.id, toolId, quantity }
-        });
+        await tx.orm.public.ReturnEvent.create({ borrowingId: borrowing.id, toolId, quantity });
 
         // Handle photo upload for this tool — match by filename pattern tool_<toolId>_*
         const photoFile = req.files && req.files.find(f => {
@@ -164,30 +153,22 @@ router.post('/', upload.array('photos', 10), async (req, res) => {
         let photoUrl = null;
         if (photoFile) {
           photoUrl = '/uploads/' + photoFile.filename;
-          await tx.returnProof.create({
-            data: { borrowingId: borrowing.id, toolId, photoUrl, location: location || null }
-          });
+          await tx.orm.public.ReturnProof.create({ borrowingId: borrowing.id, toolId, photoUrl, location: location || null });
         }
 
         results.push({ toolId, toolName: bi.tool.name, quantity, photoUrl });
       }
 
       // Update borrowing status
-      const allItems = await tx.borrowingItem.findMany({ where: { borrowingId: borrowing.id } });
+      const allItems = await tx.orm.public.BorrowingItem.where({ borrowingId: borrowing.id }).all();
       const allReturned = allItems.every(x => x.returnedQty >= x.quantity);
       const anyReturned = allItems.some(x => x.returnedQty > 0);
       if (allReturned) {
-        await tx.borrowing.update({
-          where: { id: borrowing.id },
-          data: { status: 'returned', returnedAt: new Date() }
-        });
+        await tx.orm.public.Borrowing.where({ id: borrowing.id }).update({ status: 'returned', returnedAt: new Date() });
       } else if (anyReturned) {
-        await tx.borrowing.update({
-          where: { id: borrowing.id },
-          data: { status: 'partially_returned' }
-        });
+        await tx.orm.public.Borrowing.where({ id: borrowing.id }).update({ status: 'partially_returned' });
       }
-    }, { timeout: 30000 });
+    });
 
     res.json({
       ok: true,
@@ -203,17 +184,13 @@ router.post('/', upload.array('photos', 10), async (req, res) => {
 
 // ---- Admin: List pending returns for review ----
 router.get('/pending', authMiddleware, adminOnly, async (req, res) => {
-  const borrowings = await prisma.borrowing.findMany({
-    where: {
-      status: { in: ['borrowed', 'partially_returned'] },
-      returnProofs: { some: {} }
-    },
-    orderBy: [{ borrowedAt: 'desc' }, { id: 'desc' }],
-    include: {
-      items: { include: { tool: true } },
-      returnProofs: true
-    }
-  });
+  const borrowings = await prisma.orm.public.Borrowing
+    .where((b) => b.status.in(['borrowed', 'partially_returned']))
+    .where((b) => b.returnProofs.some())
+    .orderBy([(b) => b.borrowedAt.desc(), (b) => b.id.desc()])
+    .include('items', (items) => items.include('tool'))
+    .include('returnProofs')
+    .all();
 
   // Only show borrowings that have return proofs but aren't fully verified/closed
   const pending = borrowings.map(b => ({
@@ -242,25 +219,20 @@ router.post('/:id/verify', authMiddleware, adminOnly, async (req, res) => {
   const bid = Number(req.params.id);
   const { action, note } = req.body || {}; // action: 'verify' | 'reject'
 
-  const borrowing = await prisma.borrowing.findUnique({ where: { id: bid } });
+  const borrowing = await prisma.orm.public.Borrowing.first({ id: bid });
   if (!borrowing) return res.status(404).json({ error: 'Borrowing not found.' });
 
   if (action === 'verify') {
-    await prisma.borrowing.update({
-      where: { id: bid },
-      data: { status: 'returned', returnedAt: new Date() }
-    });
+    await prisma.orm.public.Borrowing.where({ id: bid }).update({ status: 'returned', returnedAt: new Date() });
     res.json({ ok: true, message: 'Return verified and closed.' });
   } else if (action === 'reject') {
     // Flag for follow-up - admin will contact student
-    await prisma.activityLog.create({
-      data: {
-        userId: req.user.id,
-        action: 'return_rejected',
-        entity: 'borrowing',
-        entityId: bid,
-        details: note || 'Admin flagged return for follow-up.'
-      }
+    await prisma.orm.public.ActivityLog.create({
+      userId: req.user.id,
+      action: 'return_rejected',
+      entity: 'borrowing',
+      entityId: bid,
+      details: note || 'Admin flagged return for follow-up.'
     });
     res.json({ ok: true, message: 'Return flagged for follow-up.' });
   } else {

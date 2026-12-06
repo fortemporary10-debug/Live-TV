@@ -23,19 +23,19 @@ try {
 } catch (e) { /* ignore */ }
 
 const express = require('express');
-const { prisma, init, disconnect } = require('./db');
-const EMBEDDED_HTML = require('./embedded-html.js');
-const { seed } = require('./seed');
-const { cookieParser } = require('./auth');
+const { prisma, init, disconnect } = require('./db.cjs');
+const EMBEDDED_HTML = require('./embedded-html.cjs');
+const { seed } = require('./seed.cjs');
+const { cookieParser } = require('./auth.cjs');
 
-const authRoutes = require('./routes/auth');
-const toolsRoutes = require('./routes/tools');
-const categoriesRoutes = require('./routes/categories');
-const borrowingsRoutes = require('./routes/borrowings');
-const dashboardRoutes = require('./routes/dashboard');
-const settingsRoutes = require('./routes/settings');
-const ownershipRoutes = require('./routes/ownership');
-const returnsRoutes = require('./routes/returns');
+const authRoutes = require('./routes/auth.cjs');
+const toolsRoutes = require('./routes/tools.cjs');
+const categoriesRoutes = require('./routes/categories.cjs');
+const borrowingsRoutes = require('./routes/borrowings.cjs');
+const dashboardRoutes = require('./routes/dashboard.cjs');
+const settingsRoutes = require('./routes/settings.cjs');
+const ownershipRoutes = require('./routes/ownership.cjs');
+const returnsRoutes = require('./routes/returns.cjs');
 
 async function start() {
   if (!process.env.DATABASE_URL) {

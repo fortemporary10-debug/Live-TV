@@ -2,32 +2,41 @@
   "name": "sae-rit-tool-management",
   "version": "1.0.0",
   "description": "SAE RIT Tool Management System",
-  "main": "server.js",
+  "main": "server.cjs",
   "scripts": {
-    "start": "node server.js",
-    "migrate": "npx tsx scripts/migrate-data.ts",
-    "prisma:generate": "npx prisma generate",
-    "prisma:migrate": "npx prisma migrate dev",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.cjs",
+    "build": "esbuild src/server.mts --bundle --platform=node --format=esm --external:@prisma/composer --external:@prisma/composer-prisma-cloud --external:@prisma/orm-postgres --external:effect --external:@effect/* --outfile=src/dist/server.mjs && node -e \"require('fs').cpSync('public', 'src/dist/public', { recursive: true })\"",
+    "test": "echo \"No tests specified\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
+  "overrides": {
+    "effect": "4.1.4",
+    "@effect/platform-bun": "4.1.4",
+    "@effect/platform-node": "4.1.4",
+    "@effect/platform-node-shared": "4.1.4"
+  },
   "dependencies": {
-    "@effect/platform-node": "^4.2.0",
-    "@prisma/adapter-pg": "^7.10.1",
-    "@prisma/client": "^7.10.1",
+    "@prisma/composer": "0.40.0",
+    "@prisma/composer-prisma-cloud": "0.40.0",
+    "@prisma/orm-postgres": "8.0.0-rc.25",
+    "arktype": "^2.2.3",
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
+    "effect": "4.1.4",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "pg": "^8.23.1",
-    "prisma": "^7.10.1"
+    "multer": "^2.0.0",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
-    "better-sqlite3": "^13.0.3",
-    "playwright": "^1.64.1"
+    "@types/pg": "^8.20.0",
+    "esbuild": "^0.25.0",
+    "playwright": "^1.64.1",
+    "prisma": "8.0.0-rc.35"
   }
 }
+
