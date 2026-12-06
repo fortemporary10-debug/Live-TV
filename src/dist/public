@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f5f8ff" />
+<title>SAE RIT | Tool Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f7fb;--surface:#fff;--surface2:#f8faff;--text:#172033;--muted:#718096;--line:#e6ebf3;--blue:#2563eb;--blue2:#1d4ed8;--blue-soft:#eaf1ff;--green:#15803d;--green-soft:#eaf8ef;--amber:#a16207;--amber-soft:#fff7df;--shadow:0 12px 35px rgba(25,48,91,.07);--radius:18px}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1220;--surface:#131c2d;--surface2:#182338;--text:#edf3ff;--muted:#9aa9c0;--line:#29364c;--blue:#70a0ff;--blue2:#8bb2ff;--blue-soft:#1d3154;--green:#65d38a;--green-soft:#183a2a;--amber:#f3c66b;--amber-soft:#40351c;--shadow:0 12px 35px rgba(0,0,0,.2)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.shell{max-width:1160px;margin:auto;padding:0 26px}.topbar{height:76px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.topbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;cursor:pointer}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#3478ff,#1748c6);display:grid;place-items:center;color:white;font-family:'Space Grotesk';font-weight:700;font-size:17px;box-shadow:0 7px 18px #2563eb33}.brand-name{font-family:'Space Grotesk';font-size:18px;font-weight:700;letter-spacing:-.5px}.brand-sub{font-size:11px;color:var(--muted);margin-top:1px}.nav-actions{display:flex;align-items:center;gap:10px}.icon-btn{width:42px;height:42px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:13px;display:grid;place-items:center;cursor:pointer}.menu-wrap{position:relative}.menu-panel{position:absolute;right:0;top:52px;width:220px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);display:none}.menu-panel.open{display:block}.menu-link{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}.menu-link:hover{background:var(--surface2);color:var(--blue)}.menu-link svg{width:18px;height:18px;color:var(--blue)}main{min-height:calc(100vh - 150px)}.page{display:none;padding:42px 0 72px}.page.active{display:block;animation:fade .22s ease}@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);font-weight:800}.h1{font:700 clamp(32px,5vw,48px)/1.12 'Space Grotesk';letter-spacing:-1.8px;margin:12px 0}.lead{color:var(--muted);font-size:16px;line-height:1.7;max-width:610px}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#102c68,#1d4ed8 65%,#3978ef);color:white;border-radius:26px;padding:48px 48px 44px;min-height:310px;display:flex;align-items:center;box-shadow:0 20px 45px #1748c633}.hero:after{content:'⚙';position:absolute;right:7%;top:-70px;font-size:340px;line-height:1;color:#ffffff0b;transform:rotate(-14deg)}.hero-content{position:relative;z-index:1;max-width:590px}.hero .eyebrow{color:#b9d0ff}.hero h1{font:700 clamp(36px,5vw,54px)/1.08 'Space Grotesk';letter-spacing:-2px;margin:14px 0}.hero p{color:#d9e5ff;line-height:1.7;max-width:490px;margin:0 0 27px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:13px 18px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:14px;cursor:pointer;transition:.18s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--blue);color:white;box-shadow:0 7px 16px #2563eb2b}.btn-primary:hover{background:var(--blue2)}.btn-white{background:white;color:#1748c6}.btn-outline-white{border:1px solid #ffffff75;background:#ffffff12;color:white}.btn-secondary{background:var(--blue-soft);color:var(--blue)}.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.btn-block{width:100%}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:38px 0 18px}.section-head h2{font:700 23px 'Space Grotesk';margin:0}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.quick-card,.panel,.tool-card,.stat-card,.guide-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 18px #17203308}.quick-card{padding:22px;cursor:pointer;transition:.2s}.quick-card:hover{transform:translateY(-3px);border-color:#9abaff;box-shadow:var(--shadow)}.quick-icon{width:46px;height:46px;border-radius:14px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;margin-bottom:17px}.quick-card h3{margin:0 0 7px;font:700 17px 'Space Grotesk'}.quick-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.arrow{color:var(--blue);font-weight:800;margin-top:18px;font-size:13px}.notice{margin-top:20px;padding:15px 17px;background:var(--blue-soft);border:1px solid #8fb4ff44;border-radius:13px;color:var(--text);font-size:13px;display:flex;gap:11px;align-items:flex-start}.notice svg{color:var(--blue);flex-shrink:0}.page-heading{margin-bottom:27px}.page-heading .h1{font-size:36px}.page-heading .lead{font-size:14px}.panel{padding:24px;margin-bottom:18px}.panel-title{display:flex;align-items:center;gap:11px;margin-bottom:20px}.step-number{width:30px;height:30px;background:var(--blue-soft);color:var(--blue);border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:800}.panel-title h2{font:700 17px 'Space Grotesk';margin:0}.panel-title p{font-size:12px;color:var(--muted);margin:3px 0 0}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:var(--text)}.required{color:#e05252}.field input,.field select,.field textarea,.searchbox input{width:100%;border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:12px 13px;border-radius:11px;outline:none;font-size:13px}.field input:focus,.field select:focus,.field textarea:focus,.searchbox input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}.field textarea{min-height:84px;resize:vertical}.hint{font-size:11px;color:var(--muted)}.tool-toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.searchbox{position:relative;flex:1;min-width:190px}.searchbox svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}.searchbox input{padding-left:39px}.category-pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.pill{border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:30px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer}.pill.active{background:var(--blue-soft);border-color:#8db2ff;color:var(--blue)}.tool-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tool-row{border:1px solid var(--line);background:var(--surface2);border-radius:13px;padding:13px;display:flex;align-items:center;gap:12px}.tool-emoji{width:40px;height:40px;background:var(--surface);border:1px solid var(--line);border-radius:11px;display:grid;place-items:center;font-size:20px}.tool-info{flex:1;min-width:0}.tool-info strong{display:block;font-size:13px}.tool-info small{font-size:11px;color:var(--muted)}.qty{display:flex;align-items:center;gap:8px}.qty button{width:27px;height:27px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font-weight:800;cursor:pointer}.qty button:disabled{opacity:.35;cursor:not-allowed}.qty span{font-size:13px;font-weight:800;min-width:13px;text-align:center}.stock{font-size:10px;color:var(--green);font-weight:700}.selected-box{margin-top:16px;background:var(--blue-soft);border:1px solid #8fb4ff55;padding:15px;border-radius:13px}.selected-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800}.selected-items{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.selected-chip{background:var(--surface);border:1px solid var(--line);padding:6px 9px;border-radius:8px;font-size:11px}.empty-selected{color:var(--muted);font-size:12px;margin-top:8px}.form-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.auto-time{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:11px}.auto-time svg{color:var(--blue)}.inventory-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.inventory-card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:17px}.inventory-top{display:flex;align-items:center;justify-content:space-between}.inventory-card .tool-emoji{margin-bottom:12px}.inventory-card h3{font-size:14px;margin:0 0 5px}.inventory-card p{font-size:11px;color:var(--muted);margin:0}.stock-line{display:flex;justify-content:space-between;margin-top:15px;font-size:11px}.stock-track{height:6px;background:var(--line);border-radius:10px;margin-top:7px;overflow:hidden}.stock-fill{height:100%;background:var(--blue);border-radius:10px}.status{font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px;background:var(--green-soft);color:var(--green)}.status.low{background:var(--amber-soft);color:var(--amber)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:18px}.stat-card{padding:18px}.stat-card span{font-size:11px;color:var(--muted)}.stat-card strong{display:block;font:700 26px 'Space Grotesk';margin-top:6px}.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.guide-card{padding:19px}.guide-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.guide-head h3{font:700 15px 'Space Grotesk';margin:0}.guide-head .step-number{border-radius:50%}.mock-screen{border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:13px;margin:12px 0;min-height:115px;position:relative;overflow:hidden}.mock-top{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}.mock-dot{width:6px;height:6px;border-radius:50%;background:var(--line)}.mock-line{height:8px;border-radius:5px;background:var(--line);margin:7px 0;width:75%}.mock-line.short{width:42%}.mock-button{display:inline-block;background:var(--blue);color:white;padding:7px 10px;border-radius:6px;font-size:9px;font-weight:800;margin-top:5px}.mock-field{height:23px;border:1px solid var(--line);border-radius:6px;margin:6px 0;background:var(--surface)}.mock-tool{display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--line);padding:7px;border-radius:7px;font-size:9px;margin:5px 0}.mock-highlight{outline:2px solid #f59e0b;outline-offset:2px}.guide-card p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}.guide-card p b{color:var(--text)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contact-item{display:flex;gap:13px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.contact-item:last-child{border:0}.contact-icon{width:40px;height:40px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}.contact-item small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.contact-item strong{font-size:13px}.login-wrap{max-width:440px;margin:20px auto}.login-mark{width:55px;height:55px;margin:0 auto 18px}.login-wrap .page-heading{text-align:center}.login-wrap .panel{padding:28px}.admin-layout{display:grid;grid-template-columns:220px 1fr;gap:18px}.admin-side{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;height:max-content}.admin-side button{display:flex;width:100%;padding:11px;border:0;background:transparent;color:var(--muted);border-radius:9px;text-align:left;font-weight:700;font-size:12px;gap:9px}.admin-side button.active{background:var(--blue-soft);color:var(--blue)}.table-wrap{overflow:auto}.data-table{width:100%;border-collapse:collapse;min-width:540px}.data-table th,.data-table td{text-align:left;padding:13px 11px;border-bottom:1px solid var(--line);font-size:12px}.data-table th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}.muted{color:var(--muted)}.footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#172033;color:white;padding:12px 17px;border-radius:11px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-only{display:none}
+@media(max-width:760px){.shell{padding:0 17px}.topbar{height:67px}.brand-mark{width:38px;height:38px}.brand-name{font-size:16px}.page{padding:28px 0 52px}.hero{padding:32px 24px;min-height:340px}.hero:after{right:-25%;top:15%;font-size:250px}.hero h1{font-size:39px}.quick-grid{grid-template-columns:1fr}.quick-card{display:grid;grid-template-columns:48px 1fr;column-gap:13px;align-items:center;padding:16px}.quick-icon{grid-row:span 3;margin:0}.quick-card h3{margin:0}.quick-card p{font-size:12px}.quick-card .arrow{margin-top:5px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:17px}.tool-list{grid-template-columns:1fr}.inventory-tools{grid-template-columns:repeat(2,1fr)}.guide-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.stats{gap:8px}.stat-card{padding:13px}.stat-card strong{font-size:21px}.admin-layout{grid-template-columns:1fr}.admin-side{display:flex;overflow:auto;gap:4px}.admin-side button{white-space:nowrap;width:auto}.page-heading .h1{font-size:31px}.form-footer{align-items:stretch;flex-direction:column}.form-footer .btn{width:100%}}
+@media(max-width:420px){.inventory-tools{grid-template-columns:1fr 1fr}.inventory-card{padding:13px}.inventory-card h3{font-size:12px}.hero h1{font-size:35px}.brand-sub{font-size:10px}}
+
+/* Admin workspace additions */
+.demo-credentials{margin-top:18px;padding:14px;background:var(--surface2);border:1px dashed var(--line);border-radius:12px;font-size:12px}.demo-credentials>b{display:block;margin-bottom:9px}.demo-credentials div{display:flex;justify-content:space-between;padding:5px 0;color:var(--muted)}.demo-credentials code{color:var(--blue);font-weight:800}.demo-credentials small{display:block;color:var(--muted);line-height:1.5;margin-top:8px}.admin-topline{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}.admin-user{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);padding:8px 10px;border-radius:14px}.admin-user>span:nth-child(2){display:flex;flex-direction:column;font-size:12px}.admin-user small{font-size:10px;color:var(--muted)}.admin-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);font-weight:800}.admin-layout{grid-template-columns:225px minmax(0,1fr);align-items:start}.admin-side{position:sticky;top:94px}.admin-side button{cursor:pointer;margin:2px 0}.admin-side button:hover{background:var(--surface2);color:var(--blue)}.admin-content{min-width:0}.admin-tab{display:none}.admin-tab.active{display:block;animation:fade .2s ease}.admin-stats{grid-template-columns:repeat(4,1fr)}.stat-card small{display:block;margin-top:6px;font-size:10px;color:var(--muted)}.positive{color:var(--green)!important}.warning-text{color:var(--amber)!important}.admin-two-col{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:15px}.admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:16px}.admin-section-head h2,.admin-panel-heading{font:700 19px 'Space Grotesk';margin:0 0 5px}.admin-section-head p{font-size:12px;color:var(--muted);margin:0}.quick-action{display:flex;justify-content:space-between;width:100%;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font-size:12px;font-weight:700;text-align:left;cursor:pointer}.quick-action:last-child{border:0}.quick-action span{color:var(--blue);font-size:18px}.admin-filter-row{display:flex;gap:10px;margin-bottom:16px}.admin-search,.admin-filter-row select{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);padding:10px 12px;font-size:12px}.admin-search{flex:1}.admin-filter-row select{max-width:170px}.table-action,.category-admin-card button{border:1px solid var(--line);background:var(--surface);color:var(--blue);border-radius:8px;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer}.category-admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.category-admin-card{display:flex;align-items:center;gap:12px;padding:14px;margin:0}.category-symbol{width:42px;height:42px;border-radius:12px;background:var(--blue-soft);display:grid;place-items:center;font-size:21px}.category-admin-card>div{flex:1;display:flex;flex-direction:column;font-size:12px}.category-admin-card small{font-size:10px;color:var(--muted);margin-top:3px}.icon-library{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:14px}.icon-library span{display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:10px;min-height:44px;font-size:21px}.bar-row{display:grid;grid-template-columns:48px 1fr 22px;gap:10px;align-items:center;margin:15px 0;font-size:11px}.bar-row>div{height:9px;background:var(--surface2);border-radius:20px;overflow:hidden}.bar-row i{display:block;height:100%;background:var(--blue);border-radius:20px}.report-highlight{display:flex;align-items:center;gap:12px;margin:24px 0}.report-highlight strong{font:700 38px 'Space Grotesk';color:var(--blue)}.report-highlight span{font-size:12px;color:var(--muted);max-width:120px}
+@media(max-width:760px){.admin-topline{align-items:flex-start;flex-direction:column}.admin-user{width:100%}.admin-user .btn{margin-left:auto}.admin-layout{grid-template-columns:1fr}.admin-side{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}.admin-side button{white-space:nowrap;width:auto;flex:0 0 auto}.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-two-col{grid-template-columns:1fr}.admin-section-head{align-items:flex-start;flex-direction:column}.admin-filter-row{flex-direction:column}.admin-filter-row select{max-width:none}.category-admin-grid{grid-template-columns:1fr}.icon-library{grid-template-columns:repeat(4,1fr)}.admin-user{flex-wrap:wrap}}
+
+
+/* === App runtime additions === */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:100;padding:20px}
+.modal-card{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);max-width:620px;width:100%;max-height:85vh;overflow:auto;padding:24px}
+.modal-card h2{margin:0 0 6px;font-family:'Space Grotesk';font-size:20px}
+.modal-card .modal-sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.empty-state{padding:24px;text-align:center;color:var(--muted);font-size:13px}
+.chip-list{display:flex;gap:6px;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:8px}
+@media(max-width:760px){.field-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell topbar-inner"><a class="brand" onclick="go('home')"><div class="brand-mark">SAE</div><div><div class="brand-name">SAE RIT</div><div class="brand-sub">Tool Management System</div></div></a><div class="nav-actions"><div class="menu-wrap"><button class="icon-btn" id="menuToggle" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="menu-panel" id="menuPanel"><a class="menu-link" onclick="go('guide')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg>Help &amp; Guide</a><a class="menu-link" onclick="go('contact')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg>Contact Us</a><a class="menu-link" onclick="go('login')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Admin Login</a></div></div></div></div></header>
+<main class="shell">
+<section class="page active" id="home"><div class="hero"><div class="hero-content"><div class="eyebrow">SAE • Rajiv Gandhi Institute of Technology</div><h1>Tools in the right hands.<br>Work in motion.</h1><p>A simple place to borrow workshop tools, check what's available, and keep your team's work moving.</p><div class="hero-actions"><button class="btn btn-white" onclick="go('borrow')">Borrow Tools <span>→</span></button><button class="btn btn-outline-white" onclick="go('inventory')">View Inventory</button></div></div></div><div class="section-head"><div><h2>What would you like to do?</h2><p>Choose an option to get started.</p></div></div><div class="quick-grid"><article class="quick-card" onclick="go('borrow')"><div class="quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14.7 6.3 3-3a5 5 0 0 1-6.4 6.4L5 16a2.1 2.1 0 0 0 3 3l6.3-6.3a5 5 0 0 0 6.4-6.4l-3 3z"/></svg></div><h3>Borrow Tools</h3><p>Choose the tools you need and add them to one borrowing request.</p><div class="arrow">Start borrowing →</div></article><article class="quick-card" onclick="go('inventory')"><div class="quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h4"/></svg></div><h3>View Inventory</h3><p>Browse the workshop tool list and check the sample stock availability.</p><div class="arrow">Explore inventory →</div></article><article class="quick-card" onclick="go('guide')"><div class="quick-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.4-1.8 3M12 17.5h.01"/></svg></div><h3>Need a hand?</h3><p>Learn how to use the website with a quick visual walkthrough.</p><div class="arrow">Open help guide →</div></article></div><div class="notice"><span>ⓘ</span><div><b>Before you borrow</b><br>Please return tools after use and handle all workshop equipment responsibly.</div></div></section>
+<section class="page" id="borrow"><div class="page-heading"><div class="eyebrow">Tool request</div><h1 class="h1">Borrow tools</h1><p class="lead">Enter your details, select the tools you need, and review your selection.</p></div><div class="panel"><div class="panel-title"><span class="step-number">1</span><div><h2>Your details</h2><p>Tell us who's borrowing the tools.</p></div></div><div class="form-grid"><div class="field"><label>Full name <span class="required">*</span></label><input id="borrowName" placeholder="Enter your full name" autocomplete="name"></div><div class="field"><label>Team <span class="required">*</span></label><input id="borrowTeam" placeholder="Enter your team name" autocomplete="organization"></div><div class="field"><label>Contact number <span class="hint">(Optional)</span></label><input id="borrowContact" type="tel" placeholder="Enter your phone number" autocomplete="tel"></div><div class="field"><label>Purpose <span class="hint">(Optional)</span></label><input id="borrowPurpose" placeholder="e.g. Workshop fabrication"></div></div></div><div class="panel"><div class="panel-title"><span class="step-number">2</span><div><h2>Select your tools</h2><p>You can select multiple tools and adjust each quantity.</p></div></div><div class="tool-toolbar"><div class="searchbox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="borrowSearch" placeholder="Search tools..."></div></div><div class="category-pills" id="borrowCats"><button class="pill active" data-cat="All">All tools</button><button class="pill" data-cat="Hand tools">Hand tools</button><button class="pill" data-cat="Measuring">Measuring</button><button class="pill" data-cat="Power tools">Power tools</button><button class="pill" data-cat="Safety">Safety</button></div><div class="tool-list" id="borrowToolList"></div><div class="selected-box"><div class="selected-top"><span>Your selection</span><span id="selectedCount">0 items</span></div><div id="selectedItems" class="empty-selected">No tools selected yet. Use the + button to add tools.</div></div></div><div class="panel"><div class="panel-title"><span class="step-number">3</span><div><h2>Borrowing date &amp; time</h2><p>This will be recorded automatically when a request is submitted.</p></div></div><div class="auto-time"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Automatic timestamp · Indian Standard Time (IST)</span></div></div><div class="form-footer"><span class="hint">Fields marked * are required.</span><button class="btn btn-primary" onclick="openReview()">Review borrowing request →</button></div></section>
+<section class="page" id="inventory"><div class="page-heading"><div class="eyebrow">Workshop stock</div><h1 class="h1">Tool inventory</h1><p class="lead">Browse the tools available in the SAE workshop. Stock numbers below are sample data for the design preview.</p></div><div class="stats"><div class="stat-card"><span>Tool types</span><strong>12</strong></div><div class="stat-card"><span>Total units</span><strong>186</strong></div><div class="stat-card"><span>Available now</span><strong>154</strong></div></div><div class="tool-toolbar"><div class="searchbox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="inventorySearch" placeholder="Search inventory..."></div></div><div class="category-pills" id="inventoryCats"><button class="pill active" data-cat="All">All tools</button><button class="pill" data-cat="Hand tools">Hand tools</button><button class="pill" data-cat="Measuring">Measuring</button><button class="pill" data-cat="Power tools">Power tools</button><button class="pill" data-cat="Safety">Safety</button></div><div class="inventory-tools" id="inventoryList"></div></section>
+<section class="page" id="guide"><div class="page-heading"><div class="eyebrow">Quick walkthrough</div><h1 class="h1">How to use this website</h1><p class="lead">A simple step-by-step guide to borrowing tools and checking what's available.</p></div><div class="notice" style="margin:0 0 18px"><span>💡</span><div>These are visual examples of the interface. The final guide can use real screenshots from the finished website, with arrows and numbered highlights.</div></div><div class="guide-grid"><article class="guide-card"><div class="guide-head"><span class="step-number">1</span><h3>Open Borrow Tools</h3></div><div class="mock-screen"><div class="mock-top"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-line short" style="margin:0 0 0 8px"></span></div><div class="mock-line short"></div><div class="mock-line" style="width:90%"></div><span class="mock-button mock-highlight">Borrow Tools →</span><span class="mock-button" style="background:#dce6f8;color:#31558f;margin-left:5px">View Inventory</span></div><p>From the homepage, click <b>Borrow Tools</b> to open the borrowing form.</p></article><article class="guide-card"><div class="guide-head"><span class="step-number">2</span><h3>Enter your details</h3></div><div class="mock-screen"><div style="font-size:10px;font-weight:800;margin-bottom:7px">Your details</div><div style="font-size:9px">Full name *</div><div class="mock-field"></div><div style="display:flex;gap:8px"><div style="flex:1"><div style="font-size:9px">Team *</div><div class="mock-field"></div></div><div style="flex:1"><div style="font-size:9px">Contact number</div><div class="mock-field"></div></div></div></div><p>Enter your <b>full name</b> and choose your team. Contact number and purpose are optional.</p></article><article class="guide-card"><div class="guide-head"><span class="step-number">3</span><h3>Select the tools</h3></div><div class="mock-screen"><div class="mock-line short"></div><div class="mock-tool"><b>🔨 &nbsp;Hammer</b><span class="mock-highlight">− &nbsp; 2 &nbsp; +</span></div><div class="mock-tool"><b>🔧 &nbsp;Spanner</b><span>− &nbsp; 1 &nbsp; +</span></div><div class="mock-tool"><b>🪛 &nbsp;Screwdriver</b><span>− &nbsp; 0 &nbsp; +</span></div></div><p>Search for a tool and use the <b>+</b> and <b>−</b> buttons to choose the quantity. You can add more than one type.</p></article><article class="guide-card"><div class="guide-head"><span class="step-number">4</span><h3>Review your selection</h3></div><div class="mock-screen"><div style="font-size:10px;font-weight:800">Your selection <span style="float:right;color:var(--blue)">3 items</span></div><div class="mock-tool"><b>Hammer</b><span>× 2</span></div><div class="mock-tool"><b>Spanner</b><span>× 1</span></div><div class="mock-line short"></div></div><p>Check the selected tool names and quantities before continuing. Make changes if anything is incorrect.</p></article><article class="guide-card"><div class="guide-head"><span class="step-number">5</span><h3>Submit your request</h3></div><div class="mock-screen"><div style="font-size:10px;font-weight:800;margin-bottom:8px">Borrowing date &amp; time</div><div class="mock-line" style="width:80%"></div><span class="mock-button mock-highlight">Review borrowing request →</span><div class="mock-line short"></div></div><p>The website will record the borrowing date and time automatically when the request is successfully submitted.</p></article><article class="guide-card"><div class="guide-head"><span class="step-number">6</span><h3>Check the inventory</h3></div><div class="mock-screen"><div class="mock-line short"></div><div class="mock-tool"><b>🔨 Hammer</b><span style="color:var(--green)">Available: 12</span></div><div class="mock-tool"><b>🔧 Spanner</b><span style="color:var(--green)">Available: 8</span></div></div><p>Choose <b>View Inventory</b> on the homepage to see tool stock and current availability.</p></article></div><div class="notice"><span>☎</span><div><b>Need help?</b><br>Contact the SAE Tools In-charge if you have questions about borrowing or returning tools.</div></div><div style="margin-top:20px"><button class="btn btn-primary" onclick="go('home')">← Back to homepage</button></div></section>
+<section class="page" id="contact"><div class="page-heading"><div class="eyebrow">We're here to help</div><h1 class="h1">Contact us</h1><p class="lead">Have a question about tools, availability, or the borrowing process? Reach out to the SAE Tools In-charge.</p></div><div class="contact-grid"><div class="panel"><div class="panel-title"><span class="step-number">✦</span><div><h2>SAE Tools In-charge</h2><p>Rajiv Gandhi Institute of Technology, Kottayam</p></div></div><div class="contact-item"><div class="contact-icon">♙</div><div><small>Contact person</small><strong>Tools In-charge</strong></div></div><div class="contact-item"><div class="contact-icon">☎</div><div><small>Phone number</small><strong id="contactPhone" class="muted">To be added</strong></div></div><div class="contact-item"><div class="contact-icon">✉</div><div><small>Email address</small><strong id="contactEmail" class="muted">To be added</strong></div></div><div class="notice"><span>ⓘ</span><div>Contact details are placeholders. Add the in-charge's approved contact information before publishing.</div></div></div><div class="panel"><div class="panel-title"><span class="step-number">?</span><div><h2>What can we help with?</h2><p>Common reasons to contact the tools in-charge.</p></div></div><div class="contact-item"><div class="contact-icon">▤</div><div><small>Tool availability</small><strong>Check whether a tool is available.</strong></div></div><div class="contact-item"><div class="contact-icon">↩</div><div><small>Returns</small><strong>Ask about returning borrowed tools.</strong></div></div><div class="contact-item"><div class="contact-icon">⚠</div><div><small>Tool issues</small><strong>Report a damaged or missing tool.</strong></div></div><div class="contact-item"><div class="contact-icon">✦</div><div><small>Other questions</small><strong>Get help with the borrowing process.</strong></div></div></div></div></section>
+<section class="page" id="login"><div class="login-wrap"><div class="page-heading"><div class="brand-mark login-mark">SAE</div><div class="eyebrow">Restricted access · Demo preview</div><h1 class="h1">Admin login</h1><p class="lead" style="margin:auto">Sign in to explore the SAE RIT administration workspace.</p></div><div class="panel"><form id="adminLoginForm"><div class="field" style="margin-bottom:15px"><label for="adminUsername">Username</label><input id="adminUsername" autocomplete="username" placeholder="Enter admin username" required></div><div class="field" style="margin-bottom:20px"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter password" required></div><p id="loginError" class="hint" style="color:#dc2626;display:none;margin:0 0 12px">Incorrect username or password. Try the demo credentials below.</p><button class="btn btn-primary btn-block" type="submit">Sign in →</button></form></div><button class="btn btn-ghost btn-block" onclick="go('home')">← Back to homepage</button></div></section>
+<section class="page" id="admin"><div class="admin-topline"><div><div class="eyebrow">SAE RIT · Administration</div><h1 class="h1">Admin workspace</h1><p class="lead">Manage tools, borrowing activity, returns and reports from one place.</p></div><div class="admin-user"><span class="admin-avatar">A</span><span><b>SAE Admin</b><small>Tools In-charge</small></span><button class="btn btn-ghost" onclick="adminLogout()">Log out</button></div></div><div class="admin-layout"><aside class="admin-side" id="adminNav"><button class="active" data-admin-tab="overview">▦ &nbsp; Overview</button><button data-admin-tab="borrowings">▤ &nbsp; Borrowing records</button><button data-admin-tab="inventoryAdmin">⚙ &nbsp; Inventory</button><button data-admin-tab="categories">▦ &nbsp; Categories</button><button data-admin-tab="returns">↩ &nbsp; Return management</button><button data-admin-tab="history">◷ &nbsp; Borrowing history</button><button data-admin-tab="reports">▥ &nbsp; Reports & analytics</button><button data-admin-tab="settings">⚙ &nbsp; Settings</button><button data-admin-tab="ownership">👑 &nbsp; Ownership</button><button data-admin-tab="email">✉ &nbsp; Email &amp; Notifications</button><button data-admin-tab="guide">📖 &nbsp; Handover Guide</button></aside><div class="admin-content">
+<div class="admin-tab active" id="admin-overview"><div class="stats admin-stats"><div class="stat-card"><span>Total tools</span><strong>186</strong><small>Across 12 categories</small></div><div class="stat-card"><span>Available quantity</span><strong>154</strong><small class="positive">Ready to borrow</small></div><div class="stat-card"><span>Currently borrowed</span><strong>32</strong><small>Across 14 active entries</small></div><div class="stat-card"><span>Pending returns</span><strong>8</strong><small class="warning-text">Needs attention</small></div></div><div class="admin-two-col"><div class="panel"><div class="section-head" style="margin:0 0 12px"><div><h2 style="font-size:17px">Recent borrowing activity</h2><p>Latest sample entries</p></div><span class="status">Live preview</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Borrower</th><th>Team</th><th>Tools</th><th>Date</th><th>Status</th></tr></thead><tbody><tr><td>Arjun K.</td><td>BAJA</td><td>Spanner × 2</td><td>04 Nov 2026</td><td><span class="status low">Borrowed</span></td></tr><tr><td>Meera S.</td><td>BDC</td><td>Hammer × 1</td><td>04 Nov 2026</td><td><span class="status low">Borrowed</span></td></tr><tr><td>Rahul P.</td><td>DDC</td><td>Vernier × 1</td><td>03 Nov 2026</td><td><span class="status">Returned</span></td></tr></tbody></table></div></div><div class="panel"><h3 class="admin-panel-heading">Quick actions</h3><button class="quick-action" onclick="adminTab('inventoryAdmin')">＋ Add or update tools <span>›</span></button><button class="quick-action" onclick="adminTab('categories')">▦ Manage categories <span>›</span></button><button class="quick-action" onclick="adminTab('returns')">↩ Process a return <span>›</span></button><button class="quick-action" onclick="adminTab('reports')">▥ View reports <span>›</span></button></div></div></div>
+<div class="admin-tab" id="admin-borrowings"><div class="admin-section-head"><div><h2>Borrowing records</h2><p>Every active and recent tool borrowing entry.</p></div><button class="btn btn-secondary" onclick="exportBorrowings()">↓ Export records</button></div><div class="panel"><div class="admin-filter-row"><input class="admin-search" placeholder="Search borrower, team or tool..."><select><option>All teams</option><option>BAJA</option><option>eBAJA</option><option>BDC</option><option>DDC</option></select><select><option>All statuses</option><option>Borrowed</option><option>Returned</option></select></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Borrower</th><th>Team</th><th>Contact</th><th>Tools & quantity</th><th>Borrowed at</th><th>Status</th></tr></thead><tbody><tr><td><b>Arjun K.</b></td><td>BAJA</td><td>98XXXXXX21</td><td>Spanner × 2, Hammer × 1</td><td>04 Nov, 10:35 AM</td><td><span class="status low">Borrowed</span></td></tr><tr><td><b>Meera S.</b></td><td>BDC</td><td>97XXXXXX42</td><td>Hammer × 1</td><td>04 Nov, 09:20 AM</td><td><span class="status low">Borrowed</span></td></tr><tr><td><b>Rahul P.</b></td><td>DDC</td><td>99XXXXXX18</td><td>Vernier caliper × 1</td><td>03 Nov, 02:10 PM</td><td><span class="status">Returned</span></td></tr></tbody></table></div></div></div>
+<div class="admin-tab" id="admin-inventoryAdmin"><div class="admin-section-head"><div><h2>Inventory management</h2><p>Manage total stock and see current availability.</p></div><button class="btn btn-primary" onclick="openToolForm()">＋ Add new tool</button></div><div class="panel"><div class="admin-filter-row"><input class="admin-search" placeholder="Search tools..."><select><option>All categories</option><option>Hand tools</option><option>Measuring tools</option><option>Power tools</option><option>Safety equipment</option></select></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Tool</th><th>Category</th><th>Total stock</th><th>Borrowed</th><th>Available</th><th>Action</th></tr></thead><tbody><tr><td>🔨 Hammer</td><td>Hand tools</td><td>18</td><td>6</td><td><b>12</b></td><td><button class="table-action" onclick="toast('Edit tool preview.')">Edit</button></td></tr><tr><td>🔧 Spanner set</td><td>Hand tools</td><td>24</td><td>16</td><td><b>8</b></td><td><button class="table-action" onclick="toast('Edit tool preview.')">Edit</button></td></tr><tr><td>📏 Vernier caliper</td><td>Measuring tools</td><td>12</td><td>3</td><td><b>9</b></td><td><button class="table-action" onclick="toast('Edit tool preview.')">Edit</button></td></tr><tr><td>⚙️ Angle grinder</td><td>Power tools</td><td>8</td><td>4</td><td><b>4</b></td><td><button class="table-action" onclick="toast('Edit tool preview.')">Edit</button></td></tr></tbody></table></div><p class="hint">Available quantity = Total stock − Currently borrowed quantity.</p></div></div>
+<div class="admin-tab" id="admin-categories"><div class="admin-section-head"><div><h2>Category management</h2><p>Create categories and choose an icon from the built-in icon collection.</p></div><button class="btn btn-primary" onclick="openCategoryForm()">＋ Add category</button></div><div class="category-admin-grid"><div class="panel category-admin-card"><span class="category-symbol">🔨</span><div><b>Hand Tools</b><small>24 tools</small></div><button onclick="toast('Edit category preview.')">Edit</button></div><div class="panel category-admin-card"><span class="category-symbol">📏</span><div><b>Measuring Tools</b><small>12 tools</small></div><button onclick="toast('Edit category preview.')">Edit</button></div><div class="panel category-admin-card"><span class="category-symbol">⚙️</span><div><b>Power Tools</b><small>8 tools</small></div><button onclick="toast('Edit category preview.')">Edit</button></div><div class="panel category-admin-card"><span class="category-symbol">🦺</span><div><b>Safety Equipment</b><small>15 tools</small></div><button onclick="toast('Edit category preview.')">Edit</button></div></div><div class="panel"><h3 class="admin-panel-heading">Icon library preview</h3><p class="hint">Choose from a consistent icon set when creating or editing a category.</p><div class="icon-library"><span>🔨</span><span>🔧</span><span>🪛</span><span>📏</span><span>⚙️</span><span>🦺</span><span>🥽</span><span>🧰</span><span>🔋</span><span>📐</span><span>🧪</span><span>🧲</span><span>🪚</span><span>🛠️</span><span>⚡</span><span>📦</span></div></div></div>
+<div class="admin-tab" id="admin-returns"><div class="admin-section-head"><div><h2>Return management</h2><p>Track outstanding quantities and record tool returns.</p></div><span class="status low">8 pending returns</span></div><div class="panel"><div class="table-wrap"><table class="data-table"><thead><tr><th>Borrower</th><th>Team</th><th>Tool</th><th>Borrowed</th><th>Returned</th><th>Outstanding</th><th>Action</th></tr></thead><tbody><tr><td>Arjun K.</td><td>BAJA</td><td>Spanner</td><td>2</td><td>0</td><td><b>2</b></td><td><button class="table-action" onclick="toast('Return quantity dialog preview.')">Record return</button></td></tr><tr><td>Meera S.</td><td>BDC</td><td>Hammer</td><td>1</td><td>0</td><td><b>1</b></td><td><button class="table-action" onclick="toast('Return quantity dialog preview.')">Record return</button></td></tr><tr><td>Arjun K.</td><td>BAJA</td><td>Hammer</td><td>1</td><td>0</td><td><b>1</b></td><td><button class="table-action" onclick="toast('Return quantity dialog preview.')">Record return</button></td></tr></tbody></table></div><div class="notice"><span>ⓘ</span><div>Partial returns are supported in the planned system. Only the quantity actually returned should be added back to available stock.</div></div></div></div>
+<div class="admin-tab" id="admin-history"><div class="admin-section-head"><div><h2>Borrowing history</h2><p>Past borrowing and return transactions are retained for reference.</p></div><button class="btn btn-secondary" onclick="exportBorrowings()">↓ Export history</button></div><div class="panel"><div class="admin-filter-row"><input class="admin-search" placeholder="Search history..."><select><option>All dates</option><option>This month</option><option>Last month</option></select></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Borrower</th><th>Team</th><th>Tools</th><th>Borrowed</th><th>Returned</th><th>Final status</th></tr></thead><tbody><tr><td>Rahul P.</td><td>DDC</td><td>Vernier caliper × 1</td><td>03 Nov, 2:10 PM</td><td>03 Nov, 5:40 PM</td><td><span class="status">Returned</span></td></tr><tr><td>Diya M.</td><td>eBAJA</td><td>Drill machine × 1</td><td>02 Nov, 11:00 AM</td><td>02 Nov, 4:15 PM</td><td><span class="status">Returned</span></td></tr></tbody></table></div></div></div>
+<div class="admin-tab" id="admin-reports"><div class="admin-section-head"><div><h2>Reports & analytics</h2><p>Insights based on borrowing and inventory activity.</p></div><button class="btn btn-secondary" onclick="exportReport()">↓ Export report</button></div><div class="stats"><div class="stat-card"><span>Borrowings this month</span><strong>48</strong><small>Sample statistic</small></div><div class="stat-card"><span>Most borrowed tool</span><strong style="font-size:20px">Spanner</strong><small>26 total borrowings</small></div><div class="stat-card"><span>Most active team</span><strong style="font-size:20px">BAJA</strong><small>18 borrowing entries</small></div></div><div class="admin-two-col"><div class="panel"><h3 class="admin-panel-heading">Borrowings by team</h3><div class="bar-row"><span>BAJA</span><div><i style="width:88%"></i></div><b>18</b></div><div class="bar-row"><span>eBAJA</span><div><i style="width:55%"></i></div><b>11</b></div><div class="bar-row"><span>BDC</span><div><i style="width:40%"></i></div><b>8</b></div><div class="bar-row"><span>DDC</span><div><i style="width:30%"></i></div><b>6</b></div></div><div class="panel"><h3 class="admin-panel-heading">Inventory health</h3><div class="report-highlight"><strong>83%</strong><span>of total stock currently available</span></div><p class="hint">Reports should recalculate automatically from actual borrowing and return transactions.</p></div></div></div>
+<div class="admin-tab" id="admin-settings"><div class="admin-section-head"><div><h2>Admin settings</h2><p>Manage account and website contact information.</p></div></div><div class="panel"><div class="form-grid"><div class="field"><label>Admin display name</label><input id="stDisplayName" value="SAE Tools In-charge"></div><div class="field"><label>Contact number</label><input id="stContact" placeholder="Add contact number"></div><div class="field"><label>Email address (tools in-charge)</label><input id="stEmail" placeholder="Add email address"></div>
+<div class="field"><label>Organization notification email (permanent)</label><input id="stOrgEmail" placeholder="SAE organization email"></div><div class="field"><label>WhatsApp number</label><input id="stWhatsapp" placeholder="Add WhatsApp number"></div></div><button class="btn btn-primary" style="margin-top:18px" onclick="saveSettings()">Save changes</button></div><div class="panel"><h3 class="admin-panel-heading">SMTP (for OTP emails)</h3><p class="hint">Configure the email server used to send password-change OTPs.</p><div class="form-grid"><div class="field"><label>SMTP host</label><input id="stSmtpHost" placeholder="smtp.gmail.com"></div><div class="field"><label>SMTP port</label><input id="stSmtpPort" placeholder="587"></div><div class="field"><label>SMTP secure (TLS)</label><select id="stSmtpSecure"><option value="false">No (STARTTLS)</option><option value="true">Yes (SSL)</option></select></div><div class="field"><label>SMTP username</label><input id="stSmtpUser" placeholder="your@email.com"></div><div class="field"><label>SMTP password / app password</label><input id="stSmtpPass" type="password" placeholder="App password"></div><div class="field"><label>From address</label><input id="stSmtpFrom" placeholder="your@email.com"></div></div><button class="btn btn-primary" style="margin-top:18px" onclick="saveSmtpSettings()">Save SMTP settings</button></div><div class="panel"><h3 class="admin-panel-heading">Borrowing request email format</h3><p class="hint">Choose how borrowing request emails are formatted when sent to the tools in-charge.</p><div class="field"><label>Email format</label><select id="stBorrowFormat"><option value="professional">Professional (clean HTML, bold headings)</option><option value="styled">Styled (gold headings, separate lines)</option><option value="detailed">Detailed (full details + tool list)</option><option value="compact">Compact (one-line summary)</option><option value="minimal">Minimal (borrower + tools only)</option><option value="alert">Alert (action-needed style)</option></select></div><div class="modal-actions" style="justify-content:flex-start;margin-top:12px"><button class="btn btn-primary" onclick="saveBorrowFormat()">Save format</button></div><div id="borrowFormatPreview" class="hint" style="margin-top:12px;white-space:pre-wrap;font-family:monospace;font-size:11px;background:var(--surface2);padding:10px;border-radius:8px"></div></div><div class="panel"><h3 class="admin-panel-heading">Account security</h3><p class="hint">In the production version, change password and session management must be handled securely by the backend.</p><button class="btn btn-ghost" onclick="openChangePassword()">Change password</button></div></div>
+<div class="admin-tab" id="admin-ownership"><div class="admin-section-head"><div><h2>Ownership Management</h2><p>Manage administrators and transfer website ownership.</p></div></div><div class="panel"><h3 class="admin-panel-heading">Current Ownership</h3><div id="ownershipCurrentCard" class="stack"></div></div><div class="panel"><h3 class="admin-panel-heading">Administrator Accounts</h3><div id="adminAccountsTable"></div><button class="btn btn-primary" style="margin-top:12px" onclick="openInviteAdmin()">+ Invite Administrator</button></div><div class="panel"><h3 class="admin-panel-heading">Transfer Ownership</h3><p class="hint">Hand over the SAE RIT Tool Management System to the next Tools In-charge.</p><div class="field"><label>New owner full name</label><input id="trName"></div><div class="field"><label>New owner email</label><input id="trEmail" type="email"></div><div class="field"><label>New owner contact</label><input id="trContact"></div><button class="btn btn-primary" style="margin-top:12px" onclick="sendOwnershipInvite()">Send Ownership Invitation</button><p id="trStatus" class="hint" style="margin-top:10px"></p></div><div class="panel"><h3 class="admin-panel-heading">Transfer History</h3><div id="ownershipHistoryTable"></div></div><div class="panel"><h3 class="admin-panel-heading">Guide</h3><button class="btn btn-secondary" onclick="goOwnershipGuide()">Read Ownership Transfer Guide</button></div></div><div class="admin-tab" id="admin-email"><div class="admin-section-head"><div><h2>Email &amp; Notifications</h2><p>Manage borrowing notifications, recipients and SMTP.</p></div></div><div class="panel"><h3 class="admin-panel-heading">Notification Recipients</h3><div id="recipientsTable"></div><div class="field" style="margin-top:12px"><label>Add recipient email</label><input id="newRecipientEmail"></div><button class="btn btn-primary" style="margin-top:8px" onclick="addRecipient()">+ Add Recipient</button></div><div class="panel"><h3 class="admin-panel-heading">Brevo Email Service Status</h3><p class="hint">Provider: Brevo Transactional Email API</p><div id="brevoStatus" class="hint" style="margin-top:8px;font-weight:bold;">Checking...</div><p class="hint" style="margin-top:8px;">To activate: set BREVO_API_KEY, BREVO_SENDER_EMAIL, BREVO_SENDER_NAME environment variables. See .env.example.</p></div><div class="panel"><h3 class="admin-panel-heading">SMTP Setup Guide (legacy fallback)</h3><ol style="padding-left:20px;line-height:1.8;font-size:13px;"><li>Prepare your Gmail account (use your own, not the previous owners).</li><li>Enable 2-Step Verification: <a href="https://myaccount.google.com/security" target="_blank">Google Security</a>.</li><li>Create an App Password: <a href="https://myaccount.google.com/apppasswords" target="_blank">App Passwords</a>.</li><li>Enter SMTP details below and save.</li><li>Click "Test Email Connection" to verify.</li></ol></div><div class="panel"><h3 class="admin-panel-heading">SMTP Configuration</h3><div class="form-grid"><div class="field"><label>SMTP host</label><input id="stSmtpHost" placeholder="smtp.gmail.com"></div><div class="field"><label>SMTP port</label><input id="stSmtpPort" placeholder="587"></div><div class="field"><label>SMTP secure (TLS)</label><select id="stSmtpSecure"><option value="false">No (STARTTLS)</option><option value="true">Yes (SSL)</option></select></div><div class="field"><label>SMTP username</label><input id="stSmtpUser" placeholder="your@email.com"></div><div class="field"><label>SMTP password / app password</label><input id="stSmtpPass" type="password" placeholder="App password"></div><div class="field"><label>From address</label><input id="stSmtpFrom" placeholder="your@email.com"></div></div><div class="modal-actions" style="justify-content:flex-start;margin-top:12px"><button class="btn btn-primary" onclick="saveSmtpSettings()">Save SMTP</button><button class="btn btn-secondary" onclick="testSmtp()">Test Email Connection</button></div><div id="smtpTestStatus" class="hint" style="margin-top:10px"></div></div><div class="panel"><h3 class="admin-panel-heading">Borrowing Email Format</h3><div class="field"><label>Format</label><select id="stBorrowFormat"><option value="professional">Professional (clean HTML)</option><option value="styled">Styled (gold headings)</option><option value="detailed">Detailed</option><option value="compact">Compact</option><option value="minimal">Minimal</option><option value="alert">Alert</option></select></div><button class="btn btn-primary" style="margin-top:8px" onclick="saveBorrowFormat()">Save format</button><div id="borrowFormatPreview" class="hint" style="margin-top:12px;white-space:pre-wrap;font-family:monospace;font-size:11px;background:var(--surface2);padding:10px;border-radius:8px"></div></div></div><div class="admin-tab" id="admin-guide"><div class="admin-section-head"><div><h2>Ownership Transfer Guide</h2><p>Complete guide for handing over the website.</p></div></div><div class="panel"><h3 class="admin-panel-heading">For the Current Tools In-Charge</h3><ol style="padding-left:20px;line-height:1.8;font-size:13px;"><li>Confirm the next Tools In-Charge full name, email, and contact number.</li><li>Go to Admin &rarr; Ownership Management &rarr; Transfer Ownership.</li><li>Enter the new owner details and click Send Ownership Invitation.</li><li>Wait for the new owner to accept the invitation.</li><li>Review and confirm the transfer.</li><li>Ensure email notifications are configured by the new owner.</li></ol></div><div class="panel"><h3 class="admin-panel-heading">For the New Tools In-Charge</h3><ol style="padding-left:20px;line-height:1.8;font-size:13px;"><li>Open the invitation email and click Accept.</li><li>Verify your email address.</li><li>Create your administrator password (min 8 characters).</li><li>Review ownership details and accept.</li><li>Configure notification recipients in Email &amp; Notifications.</li><li>Follow the SMTP Setup Guide to connect your Gmail.</li><li>Send a test email to verify.</li><li>Verify access to all admin sections.</li></ol></div><div class="panel"><h3 class="admin-panel-heading">Data Preservation</h3><p class="hint">All existing data remains untouched during ownership transfer: tools, stock, borrowing records, return records, history, categories, reports, and audit logs. Only administrative responsibility changes.</p></div></div>
+</div></div></section>
+</main><footer class="footer"><div class="shell footer-inner"><span>© 2026 SAE RIT · Tool Management System</span><span>Designed for SAE, Rajiv Gandhi Institute of Technology</span></div></footer><div class="toast" id="toast"></div>
+<script>
+const ICONS = ['🔨','🔧','🪛','📏','⚙️','🦺','🥽','🧰','🔋','📐','🧪','🧲','🪚','🛠️','⚡','📦','🔩','🗜️','🧯','🔍'];
+let tools = [];
+let categories = [];
+let quantities = {};
+let borrowCat = 'All', inventoryCat = 'All';
+let submitting = false;
+let returnsCache = [];
+let currentAdminTab = 'overview';
+let selectedIcon = ICONS[0];
+let selectedToolIcon = ICONS[0];
+
+async function api(path, opts = {}) {
+  const res = await fetch('/api' + path, {
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+    ...opts
+  });
+  let data = null;
+  try { data = await res.json(); } catch (e) { }
+  if (!res.ok) throw new Error((data && data.error) || res.statusText || 'Request failed');
+  return data;
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+function escapeHtml(str) {
+  return String(str == null ? '' : str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function escapeAttr(str){ return escapeHtml(str); }
+
+function formatIST(iso) {
+  if (!iso) return '-';
+  let s = String(iso);
+  if (!s.includes('T')) s = s.replace(' ', 'T') + 'Z';
+  else if (!s.endsWith('Z') && !/[+-]\d{2}:\d{2}$/.test(s)) s += 'Z';
+  const d = new Date(s);
+  if (isNaN(d)) return iso;
+  return d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+}
+
+function showModal(html) {
+  // reuse a modal overlay; create if missing
+  let overlay = document.getElementById('modalOverlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'modalOverlay';
+    overlay.className = 'modal-overlay';
+    overlay.style.display = 'none';
+    overlay.innerHTML = '<div class="modal-card" id="modalCard"></div>';
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    document.body.appendChild(overlay);
+  }
+  document.getElementById('modalCard').innerHTML = html;
+  overlay.style.display = 'grid';
+}
+function closeModal() {
+  const o = document.getElementById('modalOverlay');
+  if (o) o.style.display = 'none';
+}
+
+// ---- Navigation ----
+function go(id) {
+  if (id === 'admin') {
+    api('/auth/me').then(() => {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const page = document.getElementById('admin');
+      if (page) page.classList.add('active');
+      const mp = document.getElementById('menuPanel');
+      if (mp) mp.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      adminTab(currentAdminTab || 'overview');
+    }).catch(() => go('login'));
+    return;
+  }
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById(id);
+  if (page) page.classList.add('active');
+  const mp = document.getElementById('menuPanel');
+  if (mp) mp.classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'inventory') renderInventory();
+  if (id === 'borrow') renderBorrow();
+  if (id === 'contact') loadContactInfo();
+}
+
+function adminTab(name) {
+  currentAdminTab = name;
+  document.querySelectorAll('.admin-tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('#adminNav button').forEach(x => x.classList.toggle('active', x.dataset.adminTab === name));
+  const target = document.getElementById('admin-' + name);
+  if (target) target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'overview') loadDashboard();
+  if (name === 'borrowings') loadBorrowings();
+  if (name === 'inventoryAdmin') loadInventoryAdmin();
+  if (name === 'categories') loadCategoriesAdmin();
+  if (name === 'returns') loadReturns();
+  if (name === 'history') loadHistory();
+  if (name === 'reports') loadReports();
+  if (name === 'settings') loadSettings();
+  if (name === 'ownership') loadOwnership();
+  if (name === 'email') loadEmailSettings();
+}
+
+
+function adminLogout() {
+  api('/auth/logout', { method: 'POST' }).catch(() => {}).finally(() => {
+    go('home');
+    toast('You have logged out.');
+  });
+}
+
+// ---- Data loading ----
+async function loadCategories() {
+  try {
+    categories = await api('/categories');
+  } catch (e) {
+    categories = [];
+  }
+  renderCategoryPills();
+}
+
+async function loadTools() {
+  try {
+    tools = await api('/tools');
+  } catch (e) {
+    tools = [];
+    toast('Could not load tools: ' + e.message);
+  }
+  renderBorrow();
+  renderInventory();
+  if (document.getElementById('admin-inventoryAdmin')?.classList.contains('active')) loadInventoryAdmin();
+}
+
+function renderCategoryPills() {
+  const cats = ['All', ...categories.map(c => c.name)];
+  for (const id of ['borrowCats', 'inventoryCats']) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const active = el.querySelector('.pill.active')?.dataset.cat || 'All';
+    el.innerHTML = cats.map(c => {
+      const catObj = categories.find(x => x.name === c);
+      const icon = catObj ? catObj.icon + ' ' : '';
+      const label = c === 'All' ? 'All tools' : (icon + c);
+      return `<button class="pill ${c === active ? 'active' : ''}" data-cat="${escapeAttr(c)}">${label}</button>`;
+    }).join('');
+    setupPillsFor(id);
+  }
+  // admin inventory filter
+  const sel = document.getElementById('adminInvCatFilter');
+  // (not in HTML; skip)
+}
+
+function setupPillsFor(id) {
+  const container = document.getElementById(id);
+  if (!container) return;
+  container.querySelectorAll('.pill').forEach(b => {
+    b.addEventListener('click', () => {
+      container.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      if (id === 'borrowCats') { borrowCat = b.dataset.cat; renderBorrow(); }
+      if (id === 'inventoryCats') { inventoryCat = b.dataset.cat; renderInventory(); }
+    });
+  });
+}
+
+// ---- Borrow page ----
+function renderBorrow() {
+  const q = (document.getElementById('borrowSearch')?.value || '').toLowerCase();
+  const list = tools.filter(t => {
+    const cat = t.category;
+    return (borrowCat === 'All' || cat === borrowCat) && String(t.name).toLowerCase().includes(q);
+  });
+  const html = list.map(t => {
+    const avail = t.available;
+    return `<div class="tool-row"><div class="tool-emoji">${t.emoji || t.category_icon || '🔧'}</div><div class="tool-info"><strong>${escapeHtml(t.name)}</strong><small>${escapeHtml(t.category)} · <span class="stock">${avail} available</span></small></div><div class="qty"><button onclick="changeQty('${escapeAttr(t.name)}',-1)" ${!quantities[t.name] ? 'disabled' : ''}>−</button><span>${quantities[t.name] || 0}</span><button onclick="changeQty('${escapeAttr(t.name)}',1)" ${(quantities[t.name] || 0) >= avail ? 'disabled' : ''}>+</button></div></div>`;
+  }).join('') || '<p class="muted">No matching tools found.</p>';
+  const el = document.getElementById('borrowToolList');
+  if (el) el.innerHTML = html;
+  renderSelected();
+}
+
+function changeQty(name, delta) {
+  const t = tools.find(x => x.name === name);
+  if (!t) return;
+  const avail = t.available;
+  quantities[name] = Math.max(0, Math.min(avail, (quantities[name] || 0) + delta));
+  if (quantities[name] === 0) delete quantities[name];
+  renderBorrow();
+}
+
+function renderSelected() {
+  const entries = Object.entries(quantities).filter(([k, v]) => v > 0);
+  const total = entries.reduce((a, [k, v]) => a + v, 0);
+  const countEl = document.getElementById('selectedCount');
+  if (countEl) countEl.textContent = total + ' item' + (total === 1 ? '' : 's');
+  const itemsEl = document.getElementById('selectedItems');
+  if (itemsEl) {
+    itemsEl.className = entries.length ? 'selected-items' : 'empty-selected';
+    itemsEl.innerHTML = entries.length ? entries.map(([k, v]) => `<span class="selected-chip">${escapeHtml(k)} × ${v}</span>`).join('') : 'No tools selected yet. Use the + button to add tools.';
+  }
+}
+
+function openReview() {
+  const name = (document.getElementById('borrowName')?.value || '').trim();
+  const team = document.getElementById('borrowTeam')?.value || '';
+  const contact = (document.getElementById('borrowContact')?.value || '').trim();
+  const purpose = (document.getElementById('borrowPurpose')?.value || '').trim();
+  const missing = [];
+  if (!name) missing.push('Full name');
+  if (!team) missing.push('Team');
+  const entries = Object.entries(quantities).filter(([k, v]) => v > 0);
+  if (!entries.length) missing.push('At least one tool');
+  if (missing.length) {
+    alert('Please fill the required fields: ' + missing.join(', ') + '.');
+    if (!name) document.getElementById('borrowName')?.focus();
+    else if (!team) document.getElementById('borrowTeam')?.focus();
+    return;
+  }
+  const itemsHtml = entries.map(([n, qty]) => `<span class="selected-chip">${escapeHtml(n)} × ${qty}</span>`).join('');
+  const total = entries.reduce((a, [k, v]) => a + v, 0);
+  showModal(`
+    <h2>Review your borrowing request</h2>
+    <p class="modal-sub">Please confirm the details before submitting.</p>
+    <div class="stack">
+      <div><b>Name:</b> ${escapeHtml(name)}</div>
+      <div><b>Team:</b> ${escapeHtml(team)}</div>
+      ${contact ? `<div><b>Contact:</b> ${escapeHtml(contact)}</div>` : ''}
+      ${purpose ? `<div><b>Purpose:</b> ${escapeHtml(purpose)}</div>` : ''}
+      <div><b>Tools:</b> <div class="chip-list" style="margin-top:6px">${itemsHtml}</div></div>
+      <div><b>Total items:</b> ${total}</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Edit</button>
+      <button class="btn btn-primary" id="confirmSubmitBtn" onclick="submitBorrow()">Confirm &amp; submit</button>
+    </div>
+  `);
+}
+
+async function submitBorrow() {
+  if (submitting) return;
+  submitting = true;
+  const btn = document.getElementById('confirmSubmitBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
+  const name = (document.getElementById('borrowName')?.value || '').trim();
+  const team = document.getElementById('borrowTeam')?.value || '';
+  const contact = (document.getElementById('borrowContact')?.value || '').trim();
+  const purpose = (document.getElementById('borrowPurpose')?.value || '').trim();
+  const entries = Object.entries(quantities).filter(([k, v]) => v > 0);
+  const items = entries.map(([n, qty]) => {
+    const t = tools.find(x => x.name === n);
+    return { tool_id: t.id, quantity: qty };
+  });
+  try {
+    const res = await api('/borrowings', { method: 'POST', body: JSON.stringify({ borrower_name: name, team, contact: contact || null, purpose: purpose || null, items }) });
+    closeModal();
+    showModal(`
+      <h2>Request submitted successfully</h2>
+      <p class="modal-sub">Your borrowing request has been recorded.</p>
+      <div class="stack">
+        <div><b>Borrower:</b> ${escapeHtml(res.borrower_name)}</div>
+        <div><b>Team:</b> ${escapeHtml(res.team)}</div>
+        <div><b>Date &amp; time (IST):</b> ${formatIST(res.borrowed_at)}</div>
+        <div><b>Tools:</b> ${res.items.map(i => escapeHtml(i.name) + ' × ' + i.quantity).join(', ')}</div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeModal(); resetBorrowForm(); go('home')">Done</button>
+      </div>
+    `);
+    resetBorrowForm();
+    await loadTools();
+    await loadCategories();
+  } catch (e) {
+    toast(e.message);
+    if (btn) { btn.disabled = false; btn.textContent = 'Confirm & submit'; }
+  } finally {
+    submitting = false;
+  }
+}
+
+function resetBorrowForm() {
+  quantities = {};
+  const n = document.getElementById('borrowName'); if (n) n.value = '';
+  const t = document.getElementById('borrowTeam'); if (t) t.value = '';
+  const c = document.getElementById('borrowContact'); if (c) c.value = '';
+  const p = document.getElementById('borrowPurpose'); if (p) p.value = '';
+  renderBorrow();
+}
+
+// ---- Inventory page ----
+function renderInventory() {
+  const q = (document.getElementById('inventorySearch')?.value || '').toLowerCase();
+  const list = tools.filter(t => {
+    return (inventoryCat === 'All' || t.category === inventoryCat) && String(t.name).toLowerCase().includes(q);
+  });
+  const html = list.map(t => {
+    const pct = t.total > 0 ? Math.round(t.available / t.total * 100) : 0;
+    const low = pct < 50 || t.available === 0;
+    return `<article class="inventory-card"><div class="inventory-top"><div class="tool-emoji">${t.emoji || t.category_icon || '🔧'}</div><span class="status ${low ? 'low' : ''}">${t.available === 0 ? 'Out of stock' : (low ? 'Low stock' : 'Available')}</span></div><h3>${escapeHtml(t.name)}</h3><p>${escapeHtml(t.category)}</p><div class="stock-line"><span>Available <b>${t.available}</b></span><span>Total ${t.total}</span></div><div class="stock-track"><div class="stock-fill" style="width:${pct}%"></div></div></article>`;
+  }).join('') || '<p class="muted">No matching tools found.</p>';
+  const el = document.getElementById('inventoryList');
+  if (el) el.innerHTML = html;
+  // update stats
+  const stats = document.querySelector('#inventory .stats');
+  if (stats) {
+    const totalTypes = tools.length;
+    const totalUnits = tools.reduce((a,t)=>a+t.total,0);
+    const availUnits = tools.reduce((a,t)=>a+t.available,0);
+    stats.innerHTML = `
+      <div class="stat-card"><span>Tool types</span><strong>${totalTypes}</strong></div>
+      <div class="stat-card"><span>Total units</span><strong>${totalUnits}</strong></div>
+      <div class="stat-card"><span>Available now</span><strong>${availUnits}</strong></div>
+    `;
+  }
+}
+
+// ---- Admin login ----
+async function doLogin(e) {
+  if (e) e.preventDefault();
+  const username = (document.getElementById('adminUsername')?.value || '').trim();
+  const password = document.getElementById('adminPassword')?.value || '';
+  const err = document.getElementById('loginError');
+  if (!username || !password) { if (err) err.style.display = 'block'; return; }
+  try {
+    await api('/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) });
+    if (err) err.style.display = 'none';
+    document.getElementById('adminLoginForm')?.reset();
+    go('admin');
+    toast('Welcome to the admin workspace!');
+  } catch (e2) {
+    if (err) err.style.display = 'block';
+    toast(e2.message);
+  }
+}
+
+// ---- Dashboard ----
+async function loadDashboard() {
+  try {
+    const d = await api('/dashboard');
+    const stats = document.querySelector('#admin-overview .stats');
+    if (stats) {
+      stats.innerHTML = `
+        <div class="stat-card"><span>Total tools</span><strong>${d.totalTools}</strong><small>Across ${d.categories} categories</small></div>
+        <div class="stat-card"><span>Available quantity</span><strong>${d.availableUnits}</strong><small class="positive">Ready to borrow</small></div>
+        <div class="stat-card"><span>Currently borrowed</span><strong>${d.borrowedUnits}</strong><small>Across ${d.activeBorrowings} active entries</small></div>
+        <div class="stat-card"><span>Pending returns</span><strong>${d.pendingReturns}</strong><small class="warning-text">Needs attention</small></div>
+      `;
+    }
+    // recent activity table in overview
+    const tableWrap = document.querySelector('#admin-overview .table-wrap');
+    if (tableWrap) {
+      tableWrap.innerHTML = renderBorrowingsTable(d.recentActivity || [], { compact: true });
+    }
+  } catch (e) { toast(e.message); }
+}
+
+function renderBorrowingsTable(rows, opts = {}) {
+  if (!rows || !rows.length) return '<div class="empty-state">No records found.</div>';
+  let html = '<table class="data-table"><thead><tr><th>Borrower</th><th>Team</th><th>Tools</th><th>Date</th><th>Status</th></tr></thead><tbody>';
+  for (const b of rows) {
+    html += `<tr>
+      <td data-label="Borrower"><b>${escapeHtml(b.borrower_name)}</b>${b.contact ? '<br><small>' + escapeHtml(b.contact) + '</small>' : ''}</td>
+      <td data-label="Team">${escapeHtml(b.team)}</td>
+      <td data-label="Tools">${(b.items || []).map(i => escapeHtml(i.name) + ' × ' + i.quantity).join(', ')}</td>
+      <td data-label="Date">${formatIST(b.borrowed_at)}</td>
+      <td data-label="Status"><span class="status ${statusClass(b.status)}">${statusLabel(b.status)}</span></td>
+    </tr>`;
+  }
+  html += '</tbody></table>';
+  return html;
+}
+
+function statusLabel(s) {
+  if (s === 'partially_returned') return 'Partial';
+  if (s === 'returned') return 'Returned';
+  return 'Borrowed';
+}
+function statusClass(s) {
+  if (s === 'returned') return '';
+  if (s === 'partially_returned') return 'low';
+  return 'low';
+}
+
+// ---- Borrowings tab ----
+async function loadBorrowings() {
+  const search = document.querySelector('#admin-borrowings .admin-search')?.value || '';
+  const selects = document.querySelectorAll('#admin-borrowings select');
+  const teamSel = selects[0];
+  const statusSel = selects[1]?.value || 'All statuses';
+  // populate team filter dynamically
+  if (teamSel) {
+    const prev = teamSel.value;
+    const allData = await api('/borrowings?status=All&team=All&search=');
+    const teams = [...new Set(allData.map(b => b.team))].sort();
+    teamSel.innerHTML = '<option value="All">All teams</option>' + teams.map(t => `<option value="${escapeAttr(t)}">${escapeHtml(t)}</option>`).join('');
+    if (prev && Array.from(teamSel.options).some(o => o.value === prev)) teamSel.value = prev;
+  }
+  const team = teamSel?.value || 'All';
+  const teamVal = (team === 'All teams' || team === 'All') ? 'All' : team;
+  const statusVal = (statusSel === 'All statuses' || statusSel === 'All') ? 'All' : (statusSel === 'Returned' ? 'returned' : (statusSel === 'Borrowed' ? 'borrowed' : statusSel));
+  try {
+    const data = await api('/borrowings?search=' + encodeURIComponent(search) + '&team=' + encodeURIComponent(teamVal) + '&status=' + encodeURIComponent(statusVal));
+    const tableWrap = document.querySelector('#admin-borrowings .table-wrap');
+    if (tableWrap) {
+      if (!data.length) { tableWrap.innerHTML = '<div class="empty-state">No records found.</div>'; return; }
+      tableWrap.innerHTML = `<table class="data-table"><thead><tr><th>Borrower</th><th>Team</th><th>Contact</th><th>Tools & quantity</th><th>Borrowed at</th><th>Status</th><th>Email</th><th>Action</th></tr></thead><tbody>` +
+        data.map(b => `<tr>
+          <td data-label="Borrower"><b>${escapeHtml(b.borrower_name)}</b></td>
+          <td data-label="Team">${escapeHtml(b.team)}</td>
+          <td data-label="Contact">${escapeHtml(b.contact || '-')}</td>
+          <td data-label="Tools">${(b.items || []).map(i => escapeHtml(i.name) + ' × ' + i.quantity).join(', ')}</td>
+          <td data-label="Borrowed">${formatIST(b.borrowed_at)}</td>
+          <td data-label="Status"><span class="status ${statusClass(b.status)}">${statusLabel(b.status)}</span></td>
+          <td data-label="Email"><span class="status ${b.email_status === 'sent' ? '' : (b.email_status === 'failed' ? 'low' : '')}">${escapeHtml(b.email_status || '-')}</span></td>
+          <td data-label="Action">${b.status !== 'returned' ? `<button class="table-action" onclick="openReturnModalById(${b.id})">Return</button>` : '-'}</td>
+        </tr>`).join('') + `</tbody></table>`;
+    }
+    returnsCache = data;
+  } catch (e) { toast(e.message); }
+}
+
+// ---- Inventory admin ----
+async function loadInventoryAdmin() {
+  const search = document.querySelector('#admin-inventoryAdmin .admin-search')?.value || '';
+  const sel = document.querySelector('#admin-inventoryAdmin select');
+  const cat = sel?.value || 'All categories';
+  const catVal = (cat === 'All categories' || cat === 'All') ? 'All' : cat;
+  try {
+    const data = await api('/tools?search=' + encodeURIComponent(search) + '&category=' + encodeURIComponent(catVal));
+    // populate select from categories
+    if (sel) {
+      const prev = sel.value;
+      sel.innerHTML = '<option>All categories</option>' + categories.map(c => `<option>${escapeHtml(c.name)}</option>`).join('');
+      if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+      else sel.value = 'All categories';
+    }
+    const tableWrap = document.querySelector('#admin-inventoryAdmin .table-wrap');
+    if (tableWrap) {
+      if (!data.length) { tableWrap.innerHTML = '<div class="empty-state">No tools found.</div>'; return; }
+      tableWrap.innerHTML = `<table class="data-table"><thead><tr><th>Tool</th><th>Category</th><th>Total stock</th><th>Borrowed</th><th>Available</th><th>Action</th></tr></thead><tbody>` +
+        data.map(t => `<tr>
+          <td data-label="Tool">${escapeHtml(t.emoji || t.category_icon || '')} ${escapeHtml(t.name)}</td>
+          <td data-label="Category">${escapeHtml(t.category)}</td>
+          <td data-label="Total">${t.total}</td>
+          <td data-label="Borrowed">${t.total - t.available}</td>
+          <td data-label="Available"><b>${t.available}</b></td>
+          <td data-label="Action"><button class="table-action" onclick="openToolFormById(${t.id})">Edit</button> <button class="table-action" onclick="deleteTool(${t.id})">Delete</button></td>
+        </tr>`).join('') + `</tbody></table>`;
+    }
+  } catch (e) { toast(e.message); }
+}
+
+function openToolFormById(id) {
+  const t = tools.find(x => x.id === id);
+  openToolForm(t || null);
+}
+
+function openToolForm(tool) {
+  const isEdit = !!tool;
+  selectedToolIcon = tool ? (tool.emoji || ICONS[0]) : ICONS[0];
+  const catOptions = categories.map(c => `<option value="${c.id}" ${tool && tool.category_id === c.id ? 'selected' : (tool && tool.category === c.name ? 'selected' : '')}>${escapeHtml(c.icon)} ${escapeHtml(c.name)}</option>`).join('');
+  showModal(`
+    <h2>${isEdit ? 'Edit tool' : 'Add tool'}</h2>
+    <p class="modal-sub">Manage tool information and stock.</p>
+    <div class="field-grid">
+      <div class="field"><label>Name *</label><input id="tfName" value="${escapeAttr(tool ? tool.name : '')}"></div>
+      <div class="field"><label>Category *</label><select id="tfCat">${catOptions}</select></div>
+      <div class="field"><label>Icon</label><div class="icon-library" id="toolIconPicker">${ICONS.map(ic => `<span data-icon="${escapeAttr(ic)}" onclick="selectToolIcon('${escapeAttr(ic)}')" style="cursor:pointer;${ic=== (tool ? (tool.emoji || ICONS[0]) : ICONS[0]) ? 'outline:2px solid var(--blue);background:var(--blue-soft)' : ''}">${ic}</span>`).join('')}</div><input type="hidden" id="tfEmoji" value="${escapeAttr(tool ? (tool.emoji || ICONS[0]) : ICONS[0])}"></div>
+      <div class="field"><label>Total *</label><input id="tfTotal" type="number" min="0" value="${tool ? tool.total : 0}"></div>
+      <div class="field"><label>Available *</label><input id="tfAvail" type="number" min="0" value="${tool ? tool.available : 0}"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTool(${tool ? tool.id : 'null'})">Save</button>
+    </div>
+  `);
+}
+
+async function saveTool(id) {
+  const body = {
+    name: (document.getElementById('tfName')?.value || '').trim(),
+    category_id: Number(document.getElementById('tfCat')?.value),
+    emoji: (document.getElementById('tfEmoji')?.value || '').trim(),
+    total: Number(document.getElementById('tfTotal')?.value || 0),
+    available: Number(document.getElementById('tfAvail')?.value || 0)
+  };
+  if (!body.name) { toast('Name is required.'); return; }
+  try {
+    if (id && id !== 'null') {
+      await api('/tools/' + id, { method: 'PUT', body: JSON.stringify(body) });
+    } else {
+      await api('/tools', { method: 'POST', body: JSON.stringify(body) });
+    }
+    closeModal();
+    toast('Tool saved.');
+    await loadTools();
+    await loadInventoryAdmin();
+  } catch (e) { toast(e.message); }
+}
+
+async function deleteTool(id) {
+  if (!confirm('Delete this tool? This cannot be undone.')) return;
+  try {
+    await api('/tools/' + id, { method: 'DELETE' });
+    toast('Tool deleted.');
+    await loadTools();
+    await loadInventoryAdmin();
+  } catch (e) { toast(e.message); }
+}
+
+// ---- Categories tab ----
+async function loadCategoriesAdmin() {
+  try {
+    categories = await api('/categories');
+    const grid = document.querySelector('#admin-categories .category-admin-grid');
+    if (grid) {
+      grid.innerHTML = categories.map(c => `
+        <div class="panel category-admin-card">
+          <span class="category-symbol">${escapeHtml(c.icon)}</span>
+          <div><b>${escapeHtml(c.name)}</b><small>${c.tool_count || 0} tools</small></div>
+          <button onclick="openCategoryFormById(${c.id})">Edit</button>
+        </div>
+      `).join('');
+    }
+    const lib = document.querySelector('#admin-categories .icon-library');
+    if (lib) {
+      lib.innerHTML = ICONS.map(ic => `<span data-icon="${escapeAttr(ic)}" onclick="selectIcon('${escapeAttr(ic)}')" style="cursor:pointer">${ic}</span>`).join('');
+    }
+    // update add button
+  } catch (e) { toast(e.message); }
+}
+
+function selectIcon(icon) {
+  selectedIcon = icon;
+  document.querySelectorAll('.icon-library span').forEach(s => {
+    if (s.dataset.icon === icon) {
+      s.style.outline = '2px solid var(--blue)';
+      s.style.background = 'var(--blue-soft)';
+    } else {
+      s.style.outline = 'none';
+      s.style.background = '';
+    }
+  });
+}
+
+function selectToolIcon(icon) {
+  selectedToolIcon = icon;
+  const hidden = document.getElementById('tfEmoji');
+  if (hidden) hidden.value = icon;
+  document.querySelectorAll('#toolIconPicker span').forEach(s => {
+    if (s.dataset.icon === icon) {
+      s.style.outline = '2px solid var(--blue)';
+      s.style.background = 'var(--blue-soft)';
+    } else {
+      s.style.outline = 'none';
+      s.style.background = '';
+    }
+  });
+}
+
+function openCategoryFormById(id) {
+  const c = categories.find(x => x.id === id);
+  openCategoryForm(c || null);
+}
+
+function openCategoryForm(cat) {
+  const isEdit = !!cat;
+  if (cat) selectedIcon = cat.icon;
+  else selectedIcon = ICONS[0];
+  showModal(`
+    <h2>${isEdit ? 'Edit category' : 'Add category'}</h2>
+    <p class="modal-sub">Choose a name and an icon.</p>
+    <div class="field"><label>Name *</label><input id="cfName" value="${escapeAttr(cat ? cat.name : '')}"></div>
+    <div class="field"><label>Icon</label><div class="icon-library" id="iconPicker">${ICONS.map(ic => `<span data-icon="${escapeAttr(ic)}" onclick="selectIcon('${escapeAttr(ic)}')" style="cursor:pointer;${ic===selectedIcon?'outline:2px solid var(--blue);background:var(--blue-soft)':''}">${ic}</span>`).join('')}</div></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCategory(${cat ? cat.id : 'null'})">Save</button>
+      ${isEdit ? `<button class="btn btn-ghost" onclick="deleteCategory(${cat.id})">Delete</button>` : ''}
+    </div>
+  `);
+}
+
+async function saveCategory(id) {
+  const name = (document.getElementById('cfName')?.value || '').trim();
+  if (!name) { toast('Name is required.'); return; }
+  const body = { name, icon: selectedIcon };
+  try {
+    if (id && id !== 'null') {
+      await api('/categories/' + id, { method: 'PUT', body: JSON.stringify(body) });
+    } else {
+      await api('/categories', { method: 'POST', body: JSON.stringify(body) });
+    }
+    closeModal();
+    toast('Category saved.');
+    await loadCategories();
+    await loadCategoriesAdmin();
+  } catch (e) { toast(e.message); }
+}
+
+async function deleteCategory(id) {
+  if (!confirm('Delete this category?')) return;
+  const cat = categories.find(x => x.id === id);
+  const toolCount = cat ? (cat.tool_count || 0) : 0;
+  let reassign = null;
+  if (toolCount > 0) {
+    const target = prompt('This category has tools. Enter category id to reassign to (or cancel):');
+    if (!target) return;
+    reassign = Number(target);
+  }
+  try {
+    await api('/categories/' + id, { method: 'DELETE', body: JSON.stringify({ reassign_category_id: reassign }) });
+    closeModal();
+    toast('Category deleted.');
+    await loadCategories();
+    await loadCategoriesAdmin();
+  } catch (e) { toast(e.message); }
+}
+
+// ---- Returns tab ----
+async function loadReturns() {
+  try {
+    const all = await api('/borrowings');
+    const active = all.filter(b => b.status !== 'returned');
+    returnsCache = active;
+    const tableWrap = document.querySelector('#admin-returns .table-wrap');
+    if (!tableWrap) return;
+    if (!active.length) { tableWrap.innerHTML = '<div class="empty-state">No pending returns.</div>'; return; }
+    let rows = '';
+    for (const b of active) {
+      for (const i of (b.items || [])) {
+        const outstanding = i.quantity - i.returned_qty;
+        if (outstanding <= 0) continue;
+        rows += `<tr>
+          <td data-label="Borrower">${escapeHtml(b.borrower_name)}</td>
+          <td data-label="Team">${escapeHtml(b.team)}</td>
+          <td data-label="Tool">${escapeHtml(i.emoji || i.category_icon || '')} ${escapeHtml(i.name)}</td>
+          <td data-label="Borrowed">${i.quantity}</td>
+          <td data-label="Returned">${i.returned_qty}</td>
+          <td data-label="Outstanding"><b>${outstanding}</b></td>
+          <td data-label="Action"><button class="table-action" onclick="openReturnModalById(${b.id})">Record return</button></td>
+        </tr>`;
+      }
+    }
+    const pendingCount = active.reduce((a,b)=>a+(b.items||[]).reduce((x,i)=>x+(i.quantity-i.returned_qty),0),0);
+    const badge = document.querySelector('#admin-returns .status');
+    if (badge) badge.textContent = pendingCount + ' pending returns';
+    tableWrap.innerHTML = `<table class="data-table"><thead><tr><th>Borrower</th><th>Team</th><th>Tool</th><th>Borrowed</th><th>Returned</th><th>Outstanding</th><th>Action</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="empty-state">No outstanding items.</td></tr>'}</tbody></table>`;
+  } catch (e) { toast(e.message); }
+}
+
+function openReturnModalById(id) {
+  const b = returnsCache.find(x => x.id === id);
+  if (!b) { toast('Record not found.'); return; }
+  openReturnModal(b);
+}
+
+function openReturnModal(b) {
+  const remainingItems = (b.items || []).filter(i => i.returned_qty < i.quantity);
+  if (!remainingItems.length) { toast('All items already returned.'); return; }
+  const rows = remainingItems.map(i => {
+    const remaining = i.quantity - i.returned_qty;
+    return `<div class="field"><label>${escapeHtml(i.name)} (max ${remaining})</label><input type="number" id="ret_${i.tool_id}" min="0" max="${remaining}" value="0"></div>`;
+  }).join('');
+  showModal(`
+    <h2>Process return</h2>
+    <p class="modal-sub">${escapeHtml(b.borrower_name)} · ${escapeHtml(b.team)}</p>
+    ${rows}
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitReturn(${b.id})">Record return</button>
+    </div>
+  `);
+}
+
+async function submitReturn(bid) {
+  const b = returnsCache.find(x => x.id === bid);
+  if (!b) { toast('Record not found.'); return; }
+  const items = (b.items || [])
+    .map(i => ({ tool_id: i.tool_id, quantity: Number((document.getElementById('ret_' + i.tool_id)?.value) || 0) }))
+    .filter(x => x.quantity > 0);
+  if (!items.length) { toast('Enter at least one quantity to return.'); return; }
+  try {
+    await api('/borrowings/returns', { method: 'POST', body: JSON.stringify({ borrowing_id: bid, items }) });
+    closeModal();
+    toast('Return recorded.');
+    await loadTools();
+    await loadReturns();
+    await loadBorrowings();
+    await loadDashboard();
+    await loadHistory();
+    await loadReports();
+  } catch (e) { toast(e.message); }
+}
+
+// ---- History ----
+async function loadHistory() {
+  try {
+    const data = await api('/borrowings');
+    const tableWrap = document.querySelector('#admin-history .table-wrap');
+    if (!tableWrap) return;
+    if (!data.length) { tableWrap.innerHTML = '<div class="empty-state">No history yet.</div>'; return; }
+    tableWrap.innerHTML = `<table class="data-table"><thead><tr><th>Borrower</th><th>Team</th><th>Tools</th><th>Borrowed</th><th>Returned</th><th>Final status</th></tr></thead><tbody>` +
+      data.map(b => `<tr>
+        <td data-label="Borrower">${escapeHtml(b.borrower_name)}</td>
+        <td data-label="Team">${escapeHtml(b.team)}</td>
+        <td data-label="Tools">${(b.items || []).map(i => escapeHtml(i.name) + ' × ' + i.quantity).join(', ')}</td>
+        <td data-label="Borrowed">${formatIST(b.borrowed_at)}</td>
+        <td data-label="Returned">${b.returned_at ? formatIST(b.returned_at) : '-'}</td>
+        <td data-label="Status"><span class="status ${statusClass(b.status)}">${statusLabel(b.status)}</span></td>
+      </tr>`).join('') + `</tbody></table>`;
+  } catch (e) { toast(e.message); }
+}
+
+// ---- Reports ----
+async function loadReports() {
+  try {
+    const r = await api('/dashboard/reports');
+    // borrowings this month
+    const cards = document.querySelectorAll('#admin-reports .stat-card');
+    if (cards[0]) cards[0].querySelector('strong').textContent = r.thisMonth;
+    // most borrowed tool
+    if (cards[1] && r.topTools.length) {
+      cards[1].querySelector('strong').textContent = r.topTools[0].name;
+      cards[1].querySelector('small').textContent = r.topTools[0].qty + ' total borrowings';
+    }
+    // most active team
+    if (cards[2] && r.byTeam.length) {
+      cards[2].querySelector('strong').textContent = r.byTeam[0].team;
+      cards[2].querySelector('small').textContent = r.byTeam[0].count + ' borrowing entries';
+    }
+    // bar chart by team
+    const barPanel = document.querySelector('#admin-reports .admin-two-col .panel');
+    if (barPanel) {
+      const max = Math.max(1, ...r.byTeam.map(x => x.count));
+      barPanel.innerHTML = '<h3 class="admin-panel-heading">Borrowings by team</h3>' +
+        r.byTeam.map(t => `<div class="bar-row"><span>${escapeHtml(t.team)}</span><div><i style="width:${Math.round(t.count/max*100)}%"></i></div><b>${t.count}</b></div>`).join('');
+    }
+    // inventory health
+    const healthPanel = document.querySelectorAll('#admin-reports .panel')[1];
+    if (healthPanel) {
+      healthPanel.innerHTML = `<h3 class="admin-panel-heading">Inventory health</h3><div class="report-highlight"><strong>${r.health}%</strong><span>of total stock currently available</span></div><p class="hint">Reports recalculate automatically from actual borrowing and return transactions.</p>`;
+    }
+  } catch (e) { toast(e.message); }
+}
+
+// ---- Settings ----
+async function loadSettings() {
+  try {
+    const s = await api('/settings');
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+    set('stDisplayName', s.admin_display_name);
+    set('stContact', s.contact_number);
+    set('stEmail', s.email_address);
+    set('stOrgEmail', s.org_notification_email);
+    set('stWhatsapp', s.whatsapp_number);
+    set('stSmtpHost', s.smtp_host);
+    set('stSmtpPort', s.smtp_port);
+    set('stSmtpUser', s.smtp_user);
+    set('stSmtpPass', s.smtp_pass ? '********' : '');
+    set('stSmtpFrom', s.smtp_from);
+    const sel = document.getElementById('stSmtpSecure');
+    if (sel && s.smtp_secure) sel.value = s.smtp_secure;
+    const fmt = document.getElementById('stBorrowFormat');
+    if (fmt && s.borrow_email_format) fmt.value = s.borrow_email_format;
+    updateBorrowFormatPreview();
+  } catch (e) { toast(e.message); }
+}
+
+async function saveSettings() {
+  const body = {
+    admin_display_name: document.getElementById('stDisplayName')?.value || '',
+    contact_number: document.getElementById('stContact')?.value || '',
+    email_address: document.getElementById('stEmail')?.value || '',
+    org_notification_email: document.getElementById('stOrgEmail')?.value || '',
+    whatsapp_number: document.getElementById('stWhatsapp')?.value || ''
+  };
+  try {
+    await api('/settings', { method: 'PUT', body: JSON.stringify(body) });
+    toast('Settings saved.');
+  } catch (e) { toast(e.message); }
+}
+
+async function saveSmtpSettings() {
+  const passVal = document.getElementById('stSmtpPass')?.value || '';
+  const body = {
+    smtp_host: document.getElementById('stSmtpHost')?.value || '',
+    smtp_port: document.getElementById('stSmtpPort')?.value || '',
+    smtp_secure: document.getElementById('stSmtpSecure')?.value || 'false',
+    smtp_user: document.getElementById('stSmtpUser')?.value || '',
+    smtp_from: document.getElementById('stSmtpFrom')?.value || ''
+  };
+  if (passVal && passVal !== '********') body.smtp_pass = passVal;
+  try {
+    await api('/settings', { method: 'PUT', body: JSON.stringify(body) });
+    toast('SMTP settings saved.');
+  } catch (e) { toast(e.message); }
+}
+
+// ---- Export helpers ----
+async function exportBorrowings() {
+  try {
+    const data = await api('/borrowings');
+    const rows = [['Borrower','Team','Contact','Tools','Borrowed At','Status']];
+    for (const b of data) {
+      rows.push([b.borrower_name, b.team, b.contact || '', (b.items || []).map(i => i.name + ' x ' + i.quantity).join('; '), b.borrowed_at, b.status]);
+    }
+    downloadCSV(rows, 'borrowings.csv');
+    toast('Export downloaded.');
+  } catch (e) { toast(e.message); }
+}
+async function exportReport() {
+  try {
+    const r = await api('/dashboard/reports');
+    const rows = [['Metric','Value']];
+    rows.push(['Borrowings this month', r.thisMonth]);
+    rows.push(['Most borrowed tool', r.topTools && r.topTools.length ? r.topTools[0].name + ' (' + r.topTools[0].qty + ')' : '-']);
+    rows.push(['Most active team', r.byTeam && r.byTeam.length ? r.byTeam[0].team + ' (' + r.byTeam[0].count + ')' : '-']);
+    rows.push(['Inventory health %', r.health]);
+    if (r.byTeam) for (const t of r.byTeam) rows.push(['Team ' + t.team, t.count]);
+    downloadCSV(rows, 'report.csv');
+    toast('Report downloaded.');
+  } catch (e) { toast(e.message); }
+}
+function downloadCSV(rows, filename) {
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ---- Change password ----
+function openChangePassword() {
+  showModal(`
+    <h2>Change password</h2>
+    <p class="modal-sub">An OTP will be sent to the tools in-charge email configured in Settings.</p>
+    <div class="modal-actions" style="justify-content:flex-start">
+      <button class="btn btn-primary" id="cpSendOtpBtn" onclick="requestPasswordOtp()">Send OTP to email</button>
+    </div>
+    <div id="cpOtpStatus" class="hint" style="margin-top:10px"></div>
+    <div class="field" style="margin-top:12px"><label>Current password</label><input id="cpCurrent" type="password"></div>
+    <div class="field"><label>OTP code</label><input id="cpOtp" type="text" inputmode="numeric"></div>
+    <div class="field"><label>New password</label><input id="cpNew" type="password"></div>
+    <div class="field"><label>Confirm new password</label><input id="cpConfirm" type="password"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitChangePassword()">Update password</button>
+    </div>
+  `);
+}
+async function requestPasswordOtp() {
+  const btn = document.getElementById('cpSendOtpBtn');
+  const status = document.getElementById('cpOtpStatus');
+  if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+  try {
+    const res = await api('/auth/request-password-otp', { method: 'POST' });
+    if (status) status.textContent = res.message || 'OTP sent.';
+    toast(res.message || 'OTP sent.');
+  } catch (e) {
+    if (status) status.textContent = e.message;
+    toast(e.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Send OTP to email'; }
+  }
+}
+async function submitChangePassword() {
+  const current = document.getElementById('cpCurrent')?.value || '';
+  const otp = (document.getElementById('cpOtp')?.value || '').trim();
+  const nw = document.getElementById('cpNew')?.value || '';
+  const confirm = document.getElementById('cpConfirm')?.value || '';
+  if (!current || !otp || !nw) { toast('Current password, OTP and new password are required.'); return; }
+  if (nw.length < 8) { toast('New password must be at least 8 characters.'); return; }
+  if (nw !== confirm) { toast('New passwords do not match.'); return; }
+  try {
+    await api('/auth/change-password', { method: 'POST', body: JSON.stringify({ current_password: current, otp, new_password: nw }) });
+    closeModal();
+    toast('Password updated successfully.');
+  } catch (e) { toast(e.message); }
+}
+
+// ---- Contact info from settings ----
+async function loadContactInfo() {
+  try {
+    const s = await api('/settings');
+    const phoneEl = document.getElementById('contactPhone');
+    const emailEl = document.getElementById('contactEmail');
+    if (phoneEl) {
+      if (s.contact_number) {
+        phoneEl.classList.remove('muted');
+        phoneEl.innerHTML = '<a href="tel:' + escapeAttr(s.contact_number) + '">' + escapeHtml(s.contact_number) + '</a>';
+      } else {
+        phoneEl.textContent = 'To be added';
+        phoneEl.classList.add('muted');
+      }
+    }
+    if (emailEl) {
+      if (s.email_address) {
+        emailEl.classList.remove('muted');
+        emailEl.innerHTML = '<a href="mailto:' + escapeAttr(s.email_address) + '">' + escapeHtml(s.email_address) + '</a>';
+      } else {
+        emailEl.textContent = 'To be added';
+        emailEl.classList.add('muted');
+      }
+    }
+  } catch (e) { /* ignore */ }
+}
+
+// ---- Borrow email format ----
+async function saveBorrowFormat() {
+  const fmt = document.getElementById('stBorrowFormat')?.value || 'detailed';
+  try {
+    await api('/settings', { method: 'PUT', body: JSON.stringify({ borrow_email_format: fmt }) });
+    toast('Borrow email format saved.');
+    updateBorrowFormatPreview();
+  } catch (e) { toast(e.message); }
+}
+function updateBorrowFormatPreview() {
+  const fmt = document.getElementById('stBorrowFormat')?.value || 'detailed';
+  const preview = document.getElementById('borrowFormatPreview');
+  if (!preview) return;
+  const sample = {
+    borrower_name: 'John Doe',
+    team: 'BAJA',
+    contact: '9876543210',
+    purpose: 'Workshop fabrication',
+    borrowed_at: '2026-11-05 10:30:00',
+    items: [{ name: 'Hammer', quantity: 2 }, { name: 'Spanner set', quantity: 3 }]
+  };
+  const formats = {
+    professional: 'SAE RIT Tool Management System\\n\\nA new borrowing request has been submitted.\\n\\nBorrower Details\\nName: John Doe\\nTeam: BAJA\\nContact: 9876543210\\nDate: 05 November 2026\\nTime: 10:30 AM\\n\\nTools Requested\\nHammer | 2 | 8\\nSpanner set | 3 | 12\\n\\nTotal: 5 items\\n\\nRequest successfully recorded',
+    styled: 'NEW BORROWING REQUEST\\n\\nBorrower: John Doe\\nTeam: BAJA\\nContact: 9876543210\\nPurpose: Workshop fabrication\\nBorrowed at: 2026-11-05 10:30:00\\n\\nTools:\\n  - Hammer x 2\\n  - Spanner set x 3\\n\\nPlease update inventory and records accordingly.\\n(Headings in gold bold, values in normal text - HTML email)',
+    detailed: 'New Borrowing Request\\n---------------------\\nBorrower: John Doe\\nTeam: BAJA\\nContact: 9876543210\\nPurpose: Workshop fabrication\\nBorrowed at: 2026-11-05 10:30:00\\n\\nTools:\\n  - Hammer x 2\\n  - Spanner set x 3\\n\\nPlease update inventory and records accordingly.',
+    compact: 'New borrowing request: John Doe (BAJA) borrowed Hammer x 2, Spanner set x 3. Time: 2026-11-05 10:30:00.',
+    minimal: 'Borrower: John Doe\\nTeam: BAJA\\nTools: Hammer x 2, Spanner set x 3',
+    alert: '⚠️ NEW BORROWING REQUEST\\n\\nBorrower: John Doe\\nTeam: BAJA\\nContact: 9876543210\\nTools: Hammer x 2, Spanner set x 3\\nTime: 2026-11-05 10:30:00\\n\\nPlease process this request.'
+  };
+  preview.textContent = formats[fmt] || formats.detailed;
+}
+// update preview on change
+document.getElementById('stBorrowFormat')?.addEventListener('change', updateBorrowFormatPreview);
+
+
+// ---- Ownership Management ----
+async function loadOwnership() {
+  try {
+    const owner = await api('/ownership/current');
+    const card = document.getElementById('ownershipCurrentCard');
+    if (card && owner) {
+      card.innerHTML = '<div class="admin-user" style="width:100%"><span class="admin-avatar">' + escapeHtml((owner.display_name||'O').charAt(0)) + '</span><span><b>' + escapeHtml(owner.display_name) + '</b><small>' + escapeHtml(owner.username) + ' · ' + escapeHtml(owner.role) + '</small></span></div>' +
+        '<p class="hint" style="margin-top:8px">Ownership started: ' + formatIST(owner.created_at) + '</p>';
+    }
+    const admins = await api('/ownership/admins');
+    const t = document.getElementById('adminAccountsTable');
+    if (t) {
+      t.innerHTML = '<table class="data-table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody>' +
+        admins.map(a => '<tr><td>' + escapeHtml(a.display_name) + '</td><td>' + escapeHtml(a.username) + '</td><td>' + escapeHtml(a.role) + '</td><td>' + (a.active ? 'Active' : 'Inactive') + '</td><td>' +
+        (a.role !== 'owner' ? '<button class="table-action" onclick="toggleAdmin(' + a.id + ',' + (a.active?0:1) + ')">' + (a.active?'Deactivate':'Reactivate') + '</button>' : '-') + '</td></tr>').join('') + '</tbody></table>';
+    }
+    const transfers = await api('/ownership/transfers');
+    const ht = document.getElementById('ownershipHistoryTable');
+    if (ht) {
+      if (!transfers.length) { ht.innerHTML = '<div class="empty-state">No transfer history.</div>'; }
+      else {
+        ht.innerHTML = '<table class="data-table"><thead><tr><th>To</th><th>Email</th><th>Status</th><th>Created</th></tr></thead><tbody>' +
+          transfers.map(t => '<tr><td>' + escapeHtml(t.to_name) + '</td><td>' + escapeHtml(t.to_email) + '</td><td>' + escapeHtml(t.status) + '</td><td>' + formatIST(t.created_at) + '</td></tr>').join('') + '</tbody></table>';
+      }
+    }
+  } catch (e) { toast(e.message); }
+}
+
+async function toggleAdmin(id, active) {
+  try {
+    await api('/ownership/admins/' + id, { method: 'PUT', body: JSON.stringify({ active: active === 1 }) });
+    toast('Admin updated.');
+    loadOwnership();
+  } catch (e) { toast(e.message); }
+}
+
+async function openInviteAdmin() {
+  const name = prompt('Administrator name:');
+  if (!name) return;
+  const emailAddr = prompt('Administrator email:');
+  if (!emailAddr) return;
+  try {
+    await api('/ownership/admins', { method: 'POST', body: JSON.stringify({ username: emailAddr, password: 'TempPass123', display_name: name, role: 'admin' }) });
+    // Actually use invite endpoint instead? We'll just create admin with temp password.
+    toast('Administrator invited (temp password: TempPass123).');
+    loadOwnership();
+  } catch (e) { toast(e.message); }
+}
+
+async function sendOwnershipInvite() {
+  const name = document.getElementById('trName')?.value?.trim();
+  const em = document.getElementById('trEmail')?.value?.trim();
+  const contact = document.getElementById('trContact')?.value?.trim();
+  const status = document.getElementById('trStatus');
+  if (!name || !em) { if (status) status.textContent = 'Name and email are required.'; return; }
+  try {
+    const r = await api('/ownership/invite', { method: 'POST', body: JSON.stringify({ to_name: name, to_email: em, to_contact: contact }) });
+    if (status) status.textContent = r.message || 'Invitation sent.';
+    toast(r.message || 'Invitation sent.');
+  } catch (e) {
+    if (status) status.textContent = e.message;
+    toast(e.message);
+  }
+}
+
+function goOwnershipGuide() { adminTab('guide'); }
+
+// ---- Email & Notifications ----
+async function loadEmailSettings() {
+  try {
+    const s = await api('/settings');
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+    set('stSmtpHost', s.smtp_host);
+    set('stSmtpPort', s.smtp_port);
+    set('stSmtpUser', s.smtp_user);
+    set('stSmtpPass', s.smtp_pass ? '********' : '');
+    set('stSmtpFrom', s.smtp_from);
+    const sel = document.getElementById('stSmtpSecure');
+    if (sel && s.smtp_secure) sel.value = s.smtp_secure;
+    const fmt = document.getElementById('stBorrowFormat');
+    if (fmt && s.borrow_email_format) fmt.value = s.borrow_email_format;
+    updateBorrowFormatPreview();
+    // recipients
+    const recs = await api('/ownership/email-recipients');
+    const rt = document.getElementById('recipientsTable');
+    if (rt) {
+      if (!recs.length) rt.innerHTML = '<div class="empty-state">No recipients configured.</div>';
+      else rt.innerHTML = '<table class="data-table"><thead><tr><th>Email</th><th>Type</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+        recs.map(r => '<tr><td>' + escapeHtml(r.email) + '</td><td>' + escapeHtml(r.recipient_type) + '</td><td>' + (r.active ? 'Active' : 'Inactive') + '</td><td><button class="table-action" onclick="removeRecipient(' + r.id + ')">Remove</button></td></tr>').join('') + '</tbody></table>';
+    }
+  } catch (e) { toast(e.message); }
+}
+
+// Patch loadEmailSettings to also show Brevo status
+const _origLoadEmailSettings = loadEmailSettings;
+loadEmailSettings = async function() {
+  await _origLoadEmailSettings();
+  try {
+    const st = await api('/ownership/email-status');
+    const el = document.getElementById('brevoStatus');
+    if (el) el.textContent = st.status + (st.senderEmail ? ' — Sender: ' + st.senderEmail : '');
+  } catch (e) {}
+};
+
+async function addRecipient() {
+  const emailAddr = document.getElementById('newRecipientEmail')?.value?.trim();
+  if (!emailAddr) { toast('Enter an email address.'); return; }
+  try {
+    await api('/ownership/email-recipients', { method: 'POST', body: JSON.stringify({ email: emailAddr, recipient_type: 'additional' }) });
+    toast('Recipient added.');
+    document.getElementById('newRecipientEmail').value = '';
+    loadEmailSettings();
+  } catch (e) { toast(e.message); }
+}
+
+async function removeRecipient(id) {
+  if (!confirm('Remove this recipient?')) return;
+  try {
+    await api('/ownership/email-recipients/' + id, { method: 'DELETE' });
+    toast('Recipient removed.');
+    loadEmailSettings();
+  } catch (e) { toast(e.message); }
+}
+
+async function testSmtp() {
+  const status = document.getElementById('smtpTestStatus');
+  if (status) status.textContent = 'Testing connection...';
+  try {
+    const r = await api('/ownership/test-email', { method: 'POST', body: JSON.stringify({}) });
+    if (status) status.textContent = r.message || 'Test email sent.';
+    toast(r.message || 'Test email sent.');
+  } catch (e) {
+    if (status) status.textContent = e.message;
+    toast(e.message);
+  }
+}
+
+// ---- Event wiring ----
+const menuToggle = document.getElementById('menuToggle');
+const menuPanel = document.getElementById('menuPanel');
+if (menuToggle && menuPanel) {
+  menuToggle.addEventListener('click', e => { e.stopPropagation(); menuPanel.classList.toggle('open'); });
+  document.addEventListener('click', e => { if (!e.target.closest('.menu-wrap')) menuPanel.classList.remove('open'); });
+}
+
+// borrow/inventory search
+const borrowSearch = document.getElementById('borrowSearch');
+if (borrowSearch) borrowSearch.addEventListener('input', renderBorrow);
+const inventorySearch = document.getElementById('inventorySearch');
+if (inventorySearch) inventorySearch.addEventListener('input', renderInventory);
+
+// pills setup (initial)
+function setupPills(id, callback) {
+  const container = document.getElementById(id);
+  if (!container) return;
+  container.querySelectorAll('.pill').forEach(b => {
+    b.addEventListener('click', () => {
+      container.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      callback(b.dataset.cat);
+    });
+  });
+}
+
+// admin nav
+document.querySelectorAll('#adminNav button').forEach(b => {
+  b.addEventListener('click', () => adminTab(b.dataset.adminTab));
+});
+
+// admin borrowings filters
+const rbSearch = document.querySelector('#admin-borrowings .admin-search');
+if (rbSearch) rbSearch.addEventListener('input', () => loadBorrowings());
+document.querySelectorAll('#admin-borrowings select').forEach(s => s.addEventListener('change', () => loadBorrowings()));
+
+// admin inventory filters
+const invSearch = document.querySelector('#admin-inventoryAdmin .admin-search');
+if (invSearch) invSearch.addEventListener('input', () => loadInventoryAdmin());
+const invSelect = document.querySelector('#admin-inventoryAdmin select');
+if (invSelect) invSelect.addEventListener('change', () => loadInventoryAdmin());
+
+// settings save button
+const settingsBtn = document.querySelector('#admin-settings .btn-primary');
+if (settingsBtn) settingsBtn.addEventListener('click', (e) => { e.preventDefault(); saveSettings(); });
+
+// login form
+const loginForm = document.getElementById('adminLoginForm');
+if (loginForm) {
+  loginForm.addEventListener('submit', (e) => { e.preventDefault(); doLogin(e); });
+}
+
+// expose globals
+window.go = go;
+window.loadOwnership = loadOwnership;
+window.toggleAdmin = toggleAdmin;
+window.openInviteAdmin = openInviteAdmin;
+window.sendOwnershipInvite = sendOwnershipInvite;
+window.goOwnershipGuide = goOwnershipGuide;
+window.loadEmailSettings = loadEmailSettings;
+window.addRecipient = addRecipient;
+window.removeRecipient = removeRecipient;
+window.testSmtp = testSmtp;
+window.exportBorrowings = exportBorrowings;
+window.exportReport = exportReport;
+window.openChangePassword = openChangePassword;
+window.submitChangePassword = submitChangePassword;
+window.adminTab = adminTab;
+window.adminLogout = adminLogout;
+window.toast = toast;
+window.changeQty = changeQty;
+window.openReview = openReview;
+window.submitBorrow = submitBorrow;
+window.resetBorrowForm = resetBorrowForm;
+window.doLogin = doLogin;
+window.closeModal = closeModal;
+window.openToolForm = openToolForm;
+window.openToolFormById = openToolFormById;
+window.saveTool = saveTool;
+window.deleteTool = deleteTool;
+window.openCategoryForm = openCategoryForm;
+window.openCategoryFormById = openCategoryFormById;
+window.saveCategory = saveCategory;
+window.deleteCategory = deleteCategory;
+window.selectIcon = selectIcon;
+window.selectToolIcon = selectToolIcon;
+window.openReturnModalById = openReturnModalById;
+window.openReturnModal = openReturnModal;
+window.submitReturn = submitReturn;
+
+// init
+(async function init() {
+  await loadCategories();
+  await loadTools();
+  setupPills('borrowCats', v => { borrowCat = v; renderBorrow(); });
+  setupPills('inventoryCats', v => { inventoryCat = v; renderInventory(); });
+  renderBorrow();
+  renderInventory();
+})();
+
+</script>
+</body></html>

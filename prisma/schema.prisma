@@ -1,0 +1,212 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  username      String   @unique
+  passwordHash  String   @map("password_hash")
+  displayName   String?  @map("display_name")
+  role          String   @default("admin")
+  active        Int      @default(1)
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  ownershipFrom     OwnershipTransfer[] @relation("FromUser")
+  ownershipTo       OwnershipTransfer[] @relation("ToUser")
+  ownershipInitiated OwnershipTransfer[] @relation("InitiatedBy")
+  emailRecipients   EmailRecipient[]
+  otpCodes          OtpCode[]
+  auditLogs         AuditLog[]
+  activityLogs      ActivityLog[]
+
+  @@map("users")
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  icon      String   @default("📦")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @map("updated_at")
+
+  tools Tool[]
+
+  @@map("categories")
+}
+
+model Tool {
+  id          Int      @id @default(autoincrement())
+  name        String
+  categoryId  Int      @map("category_id")
+  emoji       String?
+  total       Int      @default(0)
+  available   Int      @default(0)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @default(now()) @map("updated_at")
+
+  category       Category         @relation(fields: [categoryId], references: [id])
+  borrowingItems BorrowingItem[]
+  returnProofs   ReturnProof[]
+
+  @@map("tools")
+}
+
+model Borrowing {
+  id           Int       @id @default(autoincrement())
+  borrowerName String    @map("borrower_name")
+  team         String
+  contact      String?
+  purpose      String?
+  status       String    @default("borrowed")
+  borrowedAt   DateTime  @default(now()) @map("borrowed_at")
+  returnedAt   DateTime? @map("returned_at")
+  emailStatus  String?   @default("pending") @map("email_status")
+  emailError   String?   @map("email_error")
+
+  items BorrowingItem[]
+  returnProofs ReturnProof[]
+
+  @@map("borrowings")
+}
+
+model ReturnProof {
+  id          Int      @id @default(autoincrement())
+  borrowingId Int      @map("borrowing_id")
+  toolId      Int      @map("tool_id")
+  photoUrl    String   @map("photo_url")
+  location    String?  @map("location")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  borrowing Borrowing @relation(fields: [borrowingId], references: [id], onDelete: Cascade)
+  tool      Tool      @relation(fields: [toolId], references: [id])
+
+  @@unique([borrowingId, toolId])
+  @@map("return_proofs")
+}
+
+model BorrowingItem {
+  id          Int @id @default(autoincrement())
+  borrowingId Int @map("borrowing_id")
+  toolId      Int @map("tool_id")
+  quantity    Int
+  returnedQty Int @default(0) @map("returned_qty")
+
+  borrowing Borrowing @relation(fields: [borrowingId], references: [id], onDelete: Cascade)
+  tool      Tool      @relation(fields: [toolId], references: [id])
+
+  @@unique([borrowingId, toolId])
+  @@map("borrowing_items")
+}
+
+model ReturnEvent {
+  id          Int      @id @default(autoincrement())
+  borrowingId Int      @map("borrowing_id")
+  toolId      Int      @map("tool_id")
+  quantity    Int
+  returnedAt  DateTime @default(now()) @map("returned_at")
+
+  @@map("return_events")
+}
+
+model ActivityLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int?     @map("user_id")
+  action    String
+  entity    String?
+  details   String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@map("activity_log")
+}
+
+model Setting {
+  key   String @id
+  value String?
+
+  @@map("settings")
+}
+
+model OtpCode {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  purpose   String
+  codeHash  String   @map("code_hash")
+  expiresAt DateTime @map("expires_at")
+  used      Int      @default(0)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("otp_codes")
+}
+
+model OwnershipTransfer {
+  id            Int       @id @default(autoincrement())
+  fromUserId    Int?      @map("from_user_id")
+  toUserId      Int?      @map("to_user_id")
+  toName        String    @map("to_name")
+  toEmail       String    @map("to_email")
+  toContact     String?   @map("to_contact")
+  tokenHash     String    @map("token_hash")
+  status        String    @default("pending")
+  expiresAt     DateTime  @map("expires_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  acceptedAt    DateTime? @map("accepted_at")
+  confirmedAt   DateTime? @map("confirmed_at")
+  completedAt   DateTime? @map("completed_at")
+  initiatedBy   Int?      @map("initiated_by")
+
+  fromUser        User? @relation("FromUser", fields: [fromUserId], references: [id])
+  toUser          User? @relation("ToUser", fields: [toUserId], references: [id])
+  initiatedByUser User? @relation("InitiatedBy", fields: [initiatedBy], references: [id])
+
+  @@map("ownership_transfers")
+}
+
+model EmailRecipient {
+  id            Int      @id @default(autoincrement())
+  email         String   @unique
+  recipientType String   @default("additional") @map("recipient_type")
+  active        Int      @default(1)
+  addedBy       Int?     @map("added_by")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [addedBy], references: [id])
+
+  @@map("email_recipients")
+}
+
+model EmailLog {
+  id        Int      @id @default(autoincrement())
+  recipient String
+  subject   String
+  status    String
+  error     String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("email_logs")
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int?     @map("user_id")
+  action    String
+  entity    String?
+  entityId  Int?     @map("entity_id")
+  details   String?
+  ipAddress String?  @map("ip_address")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@map("audit_logs")
+}
